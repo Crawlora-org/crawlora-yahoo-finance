@@ -17,7 +17,11 @@ pub struct ModelAppResponse {
 
 #[derive(Debug, Clone, Default, Serialize, Deserialize)]
 pub struct ModelYahoofinanceActionEvents {
-    #[serde(rename = "capital_gains", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "capital_gains",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub capital_gains: Option<Vec<std::collections::BTreeMap<String, serde_json::Value>>>,
     #[serde(rename = "dividends", default, skip_serializing_if = "Option::is_none")]
     pub dividends: Option<Vec<std::collections::BTreeMap<String, serde_json::Value>>>,
@@ -73,15 +77,31 @@ pub struct ModelYahoofinanceDomainRef {
 
 #[derive(Debug, Clone, Default, Serialize, Deserialize)]
 pub struct ModelYahoofinanceDownloadRequest {
-    #[serde(rename = "auto_adjust", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "auto_adjust",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub auto_adjust: Option<bool>,
-    #[serde(rename = "back_adjust", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "back_adjust",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub back_adjust: Option<bool>,
     #[serde(rename = "end", default, skip_serializing_if = "Option::is_none")]
     pub end: Option<String>,
-    #[serde(rename = "include_actions", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "include_actions",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub include_actions: Option<bool>,
-    #[serde(rename = "include_prepost", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "include_prepost",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub include_prepost: Option<bool>,
     #[serde(rename = "interval", default, skip_serializing_if = "Option::is_none")]
     pub interval: Option<String>,
@@ -189,20 +209,45 @@ pub struct ModelYahoofinanceIndustryResponse {
     pub name: Option<String>,
     #[serde(rename = "overview", default, skip_serializing_if = "Option::is_none")]
     pub overview: Option<std::collections::BTreeMap<String, serde_json::Value>>,
-    #[serde(rename = "research_reports", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "research_reports",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub research_reports: Option<Vec<std::collections::BTreeMap<String, serde_json::Value>>>,
-    #[serde(rename = "sector_key", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "sector_key",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub sector_key: Option<String>,
-    #[serde(rename = "sector_name", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "sector_name",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub sector_name: Option<String>,
     #[serde(rename = "symbol", default, skip_serializing_if = "Option::is_none")]
     pub symbol: Option<String>,
-    #[serde(rename = "top_companies", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "top_companies",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub top_companies: Option<Vec<std::collections::BTreeMap<String, serde_json::Value>>>,
-    #[serde(rename = "top_growth_companies", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "top_growth_companies",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub top_growth_companies: Option<Vec<std::collections::BTreeMap<String, serde_json::Value>>>,
-    #[serde(rename = "top_performing_companies", default, skip_serializing_if = "Option::is_none")]
-    pub top_performing_companies: Option<Vec<std::collections::BTreeMap<String, serde_json::Value>>>,
+    #[serde(
+        rename = "top_performing_companies",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub top_performing_companies:
+        Option<Vec<std::collections::BTreeMap<String, serde_json::Value>>>,
     #[serde(flatten)]
     pub additional: BTreeMap<String, Value>,
 }
@@ -269,7 +314,11 @@ pub struct ModelYahoofinanceModuleResponse {
 pub struct ModelYahoofinanceOptionExpiration {
     #[serde(rename = "calls", default, skip_serializing_if = "Option::is_none")]
     pub calls: Option<Vec<std::collections::BTreeMap<String, serde_json::Value>>>,
-    #[serde(rename = "expiration_date", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "expiration_date",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub expiration_date: Option<i64>,
     #[serde(rename = "puts", default, skip_serializing_if = "Option::is_none")]
     pub puts: Option<Vec<std::collections::BTreeMap<String, serde_json::Value>>>,
@@ -279,13 +328,21 @@ pub struct ModelYahoofinanceOptionExpiration {
 
 #[derive(Debug, Clone, Default, Serialize, Deserialize)]
 pub struct ModelYahoofinanceOptionsResponse {
-    #[serde(rename = "expiration_dates", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "expiration_dates",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub expiration_dates: Option<Vec<i64>>,
     #[serde(rename = "options", default, skip_serializing_if = "Option::is_none")]
     pub options: Option<Vec<ModelYahoofinanceOptionExpiration>>,
     #[serde(rename = "symbol", default, skip_serializing_if = "Option::is_none")]
     pub symbol: Option<String>,
-    #[serde(rename = "underlying", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "underlying",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub underlying: Option<std::collections::BTreeMap<String, serde_json::Value>>,
     #[serde(flatten)]
     pub additional: BTreeMap<String, Value>,
@@ -331,11 +388,19 @@ pub struct ModelYahoofinanceScreenerRequest {
     pub offset: Option<i64>,
     #[serde(rename = "query", default, skip_serializing_if = "Option::is_none")]
     pub query: Option<std::collections::BTreeMap<String, serde_json::Value>>,
-    #[serde(rename = "quote_type", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "quote_type",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub quote_type: Option<String>,
     #[serde(rename = "sort_asc", default, skip_serializing_if = "Option::is_none")]
     pub sort_asc: Option<bool>,
-    #[serde(rename = "sort_field", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "sort_field",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub sort_field: Option<String>,
     #[serde(flatten)]
     pub additional: BTreeMap<String, Value>,
@@ -343,7 +408,11 @@ pub struct ModelYahoofinanceScreenerRequest {
 
 #[derive(Debug, Clone, Default, Serialize, Deserialize)]
 pub struct ModelYahoofinanceScreenerResponse {
-    #[serde(rename = "description", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "description",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub description: Option<String>,
     #[serde(rename = "id", default, skip_serializing_if = "Option::is_none")]
     pub id: Option<String>,
@@ -385,7 +454,11 @@ pub struct ModelYahoofinanceSearchResponse {
 
 #[derive(Debug, Clone, Default, Serialize, Deserialize)]
 pub struct ModelYahoofinanceSectorResponse {
-    #[serde(rename = "industries", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "industries",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub industries: Option<Vec<std::collections::BTreeMap<String, serde_json::Value>>>,
     #[serde(rename = "key", default, skip_serializing_if = "Option::is_none")]
     pub key: Option<String>,
@@ -393,15 +466,27 @@ pub struct ModelYahoofinanceSectorResponse {
     pub name: Option<String>,
     #[serde(rename = "overview", default, skip_serializing_if = "Option::is_none")]
     pub overview: Option<std::collections::BTreeMap<String, serde_json::Value>>,
-    #[serde(rename = "research_reports", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "research_reports",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub research_reports: Option<Vec<std::collections::BTreeMap<String, serde_json::Value>>>,
     #[serde(rename = "symbol", default, skip_serializing_if = "Option::is_none")]
     pub symbol: Option<String>,
-    #[serde(rename = "top_companies", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "top_companies",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub top_companies: Option<Vec<std::collections::BTreeMap<String, serde_json::Value>>>,
     #[serde(rename = "top_etfs", default, skip_serializing_if = "Option::is_none")]
     pub top_etfs: Option<std::collections::BTreeMap<String, String>>,
-    #[serde(rename = "top_mutual_funds", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "top_mutual_funds",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub top_mutual_funds: Option<std::collections::BTreeMap<String, String>>,
     #[serde(flatten)]
     pub additional: BTreeMap<String, Value>,
@@ -435,11 +520,19 @@ pub struct ModelYahoofinanceSharesResponse {
 pub struct ModelYahoofinanceTrendingResponse {
     #[serde(rename = "count", default, skip_serializing_if = "Option::is_none")]
     pub count: Option<i64>,
-    #[serde(rename = "job_timestamp", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "job_timestamp",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub job_timestamp: Option<i64>,
     #[serde(rename = "region", default, skip_serializing_if = "Option::is_none")]
     pub region: Option<String>,
-    #[serde(rename = "start_interval", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "start_interval",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub start_interval: Option<i64>,
     #[serde(rename = "symbols", default, skip_serializing_if = "Option::is_none")]
     pub symbols: Option<Vec<String>>,
