@@ -1,0 +1,1581 @@
+{
+  "platform": "yahoo-finance",
+  "operationCount": 39,
+  "operationIds": [
+    "yahoo-finance-calendar",
+    "yahoo-finance-calendars",
+    "yahoo-finance-download",
+    "yahoo-finance-industries",
+    "yahoo-finance-industry",
+    "yahoo-finance-lookup",
+    "yahoo-finance-market-status",
+    "yahoo-finance-market-summary",
+    "yahoo-finance-screener",
+    "yahoo-finance-screener-custom",
+    "yahoo-finance-screeners",
+    "yahoo-finance-search",
+    "yahoo-finance-sector",
+    "yahoo-finance-sectors",
+    "yahoo-finance-ticker-actions",
+    "yahoo-finance-ticker-analysts",
+    "yahoo-finance-ticker-calendar",
+    "yahoo-finance-ticker-capital-gains",
+    "yahoo-finance-ticker-dividends",
+    "yahoo-finance-ticker-earnings",
+    "yahoo-finance-ticker-earnings-dates",
+    "yahoo-finance-ticker-financials",
+    "yahoo-finance-ticker-funds",
+    "yahoo-finance-ticker-history",
+    "yahoo-finance-ticker-history-metadata",
+    "yahoo-finance-ticker-holders",
+    "yahoo-finance-ticker-info",
+    "yahoo-finance-ticker-isin",
+    "yahoo-finance-ticker-news",
+    "yahoo-finance-ticker-options",
+    "yahoo-finance-ticker-options-expiration",
+    "yahoo-finance-ticker-quote",
+    "yahoo-finance-ticker-sec-filings",
+    "yahoo-finance-ticker-shares",
+    "yahoo-finance-ticker-shares-full",
+    "yahoo-finance-ticker-splits",
+    "yahoo-finance-ticker-sustainability",
+    "yahoo-finance-ticker-valuation",
+    "yahoo-finance-trending"
+  ],
+  "methods": {
+    "calendars": "yahoo-finance-calendars",
+    "calendar": "yahoo-finance-calendar",
+    "download": "yahoo-finance-download",
+    "industries": "yahoo-finance-industries",
+    "industry": "yahoo-finance-industry",
+    "lookup": "yahoo-finance-lookup",
+    "market_status": "yahoo-finance-market-status",
+    "market_summary": "yahoo-finance-market-summary",
+    "screener_custom": "yahoo-finance-screener-custom",
+    "screener": "yahoo-finance-screener",
+    "screeners": "yahoo-finance-screeners",
+    "search": "yahoo-finance-search",
+    "sectors": "yahoo-finance-sectors",
+    "sector": "yahoo-finance-sector",
+    "ticker_actions": "yahoo-finance-ticker-actions",
+    "ticker_analysts": "yahoo-finance-ticker-analysts",
+    "ticker_calendar": "yahoo-finance-ticker-calendar",
+    "ticker_capital_gains": "yahoo-finance-ticker-capital-gains",
+    "ticker_dividends": "yahoo-finance-ticker-dividends",
+    "ticker_earnings": "yahoo-finance-ticker-earnings",
+    "ticker_earnings_dates": "yahoo-finance-ticker-earnings-dates",
+    "ticker_financials": "yahoo-finance-ticker-financials",
+    "ticker_funds": "yahoo-finance-ticker-funds",
+    "ticker_history": "yahoo-finance-ticker-history",
+    "ticker_history_metadata": "yahoo-finance-ticker-history-metadata",
+    "ticker_holders": "yahoo-finance-ticker-holders",
+    "ticker_info": "yahoo-finance-ticker-info",
+    "ticker_isin": "yahoo-finance-ticker-isin",
+    "ticker_news": "yahoo-finance-ticker-news",
+    "ticker_options": "yahoo-finance-ticker-options",
+    "ticker_options_expiration": "yahoo-finance-ticker-options-expiration",
+    "ticker_quote": "yahoo-finance-ticker-quote",
+    "ticker_sec_filings": "yahoo-finance-ticker-sec-filings",
+    "ticker_shares": "yahoo-finance-ticker-shares",
+    "ticker_shares_full": "yahoo-finance-ticker-shares-full",
+    "ticker_splits": "yahoo-finance-ticker-splits",
+    "ticker_sustainability": "yahoo-finance-ticker-sustainability",
+    "ticker_valuation": "yahoo-finance-ticker-valuation",
+    "trending": "yahoo-finance-trending"
+  },
+  "operations": {
+    "yahoo-finance-calendars": {
+      "id": "yahoo-finance-calendars",
+      "method": "GET",
+      "path": "/yahoo-finance/calendars",
+      "pathParams": [],
+      "queryParams": [],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "yahoo-finance-calendar": {
+      "id": "yahoo-finance-calendar",
+      "method": "GET",
+      "path": "/yahoo-finance/calendars/{type}",
+      "pathParams": [
+        "type"
+      ],
+      "queryParams": [
+        {
+          "name": "start",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "end",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "limit",
+          "in": "query",
+          "type": "integer"
+        },
+        {
+          "name": "offset",
+          "in": "query",
+          "type": "integer"
+        },
+        {
+          "name": "market_cap",
+          "in": "query",
+          "type": "number"
+        },
+        {
+          "name": "filter_most_active",
+          "in": "query",
+          "type": "boolean"
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Calendar type: earnings, ipo, economic-events, or splits",
+          "enum": [
+            "earnings",
+            "ipo",
+            "economic-events",
+            "splits"
+          ],
+          "in": "path",
+          "name": "type",
+          "required": true,
+          "type": "string",
+          "x-example": "earnings"
+        },
+        {
+          "description": "Start date as YYYY-MM-DD, RFC3339, or Unix seconds",
+          "in": "query",
+          "name": "start",
+          "type": "string"
+        },
+        {
+          "description": "End date as YYYY-MM-DD, RFC3339, or Unix seconds",
+          "in": "query",
+          "name": "end",
+          "type": "string"
+        },
+        {
+          "description": "Result count, max 100",
+          "in": "query",
+          "name": "limit",
+          "type": "integer"
+        },
+        {
+          "description": "Result offset",
+          "in": "query",
+          "name": "offset",
+          "type": "integer"
+        },
+        {
+          "description": "Earnings-only market cap minimum",
+          "in": "query",
+          "name": "market_cap",
+          "type": "number"
+        },
+        {
+          "description": "Earnings-only most-active filter, default true",
+          "in": "query",
+          "name": "filter_most_active",
+          "type": "boolean"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "yahoo-finance-download": {
+      "id": "yahoo-finance-download",
+      "method": "POST",
+      "path": "/yahoo-finance/download",
+      "pathParams": [],
+      "queryParams": [],
+      "bodyParam": "request",
+      "bodyRequired": true,
+      "params": [
+        {
+          "description": "Batch download request",
+          "in": "body",
+          "name": "request",
+          "required": true,
+          "schema": {
+            "$ref": "#/definitions/yahoofinance.DownloadRequest"
+          }
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "yahoo-finance-industries": {
+      "id": "yahoo-finance-industries",
+      "method": "GET",
+      "path": "/yahoo-finance/industries",
+      "pathParams": [],
+      "queryParams": [],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "yahoo-finance-industry": {
+      "id": "yahoo-finance-industry",
+      "method": "GET",
+      "path": "/yahoo-finance/industries/{key}",
+      "pathParams": [
+        "key"
+      ],
+      "queryParams": [],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Industry key such as semiconductors",
+          "in": "path",
+          "name": "key",
+          "required": true,
+          "type": "string",
+          "x-example": "semiconductors"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "yahoo-finance-lookup": {
+      "id": "yahoo-finance-lookup",
+      "method": "GET",
+      "path": "/yahoo-finance/lookup",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "query",
+          "in": "query",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "type",
+          "in": "query",
+          "type": "string",
+          "enum": [
+            "all",
+            "equity",
+            "etf",
+            "mutualfund",
+            "index",
+            "future",
+            "currency",
+            "cryptocurrency"
+          ]
+        },
+        {
+          "name": "count",
+          "in": "query",
+          "type": "integer"
+        },
+        {
+          "name": "start",
+          "in": "query",
+          "type": "integer"
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Ticker symbol or company name",
+          "in": "query",
+          "name": "query",
+          "required": true,
+          "type": "string",
+          "x-example": "apple"
+        },
+        {
+          "description": "Instrument type filter",
+          "enum": [
+            "all",
+            "equity",
+            "etf",
+            "mutualfund",
+            "index",
+            "future",
+            "currency",
+            "cryptocurrency"
+          ],
+          "in": "query",
+          "name": "type",
+          "type": "string"
+        },
+        {
+          "description": "Result count",
+          "in": "query",
+          "name": "count",
+          "type": "integer"
+        },
+        {
+          "description": "Result offset",
+          "in": "query",
+          "name": "start",
+          "type": "integer"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "yahoo-finance-market-status": {
+      "id": "yahoo-finance-market-status",
+      "method": "GET",
+      "path": "/yahoo-finance/market/{market}/status",
+      "pathParams": [
+        "market"
+      ],
+      "queryParams": [],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Market such as US",
+          "in": "path",
+          "name": "market",
+          "required": true,
+          "type": "string",
+          "x-example": "US"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "yahoo-finance-market-summary": {
+      "id": "yahoo-finance-market-summary",
+      "method": "GET",
+      "path": "/yahoo-finance/market/{market}/summary",
+      "pathParams": [
+        "market"
+      ],
+      "queryParams": [],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Market such as US",
+          "in": "path",
+          "name": "market",
+          "required": true,
+          "type": "string",
+          "x-example": "US"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "yahoo-finance-screener-custom": {
+      "id": "yahoo-finance-screener-custom",
+      "method": "POST",
+      "path": "/yahoo-finance/screener",
+      "pathParams": [],
+      "queryParams": [],
+      "bodyParam": "request",
+      "bodyRequired": true,
+      "params": [
+        {
+          "description": "JSON body for a custom screen. The query field is required; quote_type, count, offset, sort_field, and sort_asc are optional.",
+          "in": "body",
+          "name": "request",
+          "required": true,
+          "schema": {
+            "$ref": "#/definitions/yahoofinance.ScreenerRequest"
+          }
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "yahoo-finance-screener": {
+      "id": "yahoo-finance-screener",
+      "method": "GET",
+      "path": "/yahoo-finance/screener/{id}",
+      "pathParams": [
+        "id"
+      ],
+      "queryParams": [
+        {
+          "name": "count",
+          "in": "query",
+          "type": "integer"
+        },
+        {
+          "name": "offset",
+          "in": "query",
+          "type": "integer"
+        },
+        {
+          "name": "sort_field",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "sort_asc",
+          "in": "query",
+          "type": "boolean"
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Predefined screener id",
+          "in": "path",
+          "name": "id",
+          "required": true,
+          "type": "string",
+          "x-example": "day_gainers"
+        },
+        {
+          "description": "Result count",
+          "in": "query",
+          "name": "count",
+          "type": "integer"
+        },
+        {
+          "description": "Result offset",
+          "in": "query",
+          "name": "offset",
+          "type": "integer"
+        },
+        {
+          "description": "Sort field for offset/customized runs",
+          "in": "query",
+          "name": "sort_field",
+          "type": "string"
+        },
+        {
+          "description": "Sort ascending",
+          "in": "query",
+          "name": "sort_asc",
+          "type": "boolean"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "yahoo-finance-screeners": {
+      "id": "yahoo-finance-screeners",
+      "method": "GET",
+      "path": "/yahoo-finance/screeners",
+      "pathParams": [],
+      "queryParams": [],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "yahoo-finance-search": {
+      "id": "yahoo-finance-search",
+      "method": "GET",
+      "path": "/yahoo-finance/search",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "q",
+          "in": "query",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "quotes_count",
+          "in": "query",
+          "type": "integer"
+        },
+        {
+          "name": "news_count",
+          "in": "query",
+          "type": "integer"
+        },
+        {
+          "name": "lists_count",
+          "in": "query",
+          "type": "integer"
+        },
+        {
+          "name": "include_research",
+          "in": "query",
+          "type": "boolean"
+        },
+        {
+          "name": "enable_fuzzy_query",
+          "in": "query",
+          "type": "boolean"
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Ticker symbol or company name",
+          "in": "query",
+          "name": "q",
+          "required": true,
+          "type": "string",
+          "x-example": "apple"
+        },
+        {
+          "description": "Quote result count",
+          "in": "query",
+          "name": "quotes_count",
+          "type": "integer"
+        },
+        {
+          "description": "News result count",
+          "in": "query",
+          "name": "news_count",
+          "type": "integer"
+        },
+        {
+          "description": "List result count",
+          "in": "query",
+          "name": "lists_count",
+          "type": "integer"
+        },
+        {
+          "description": "Include research reports when Yahoo returns them",
+          "in": "query",
+          "name": "include_research",
+          "type": "boolean"
+        },
+        {
+          "description": "Enable fuzzy matching",
+          "in": "query",
+          "name": "enable_fuzzy_query",
+          "type": "boolean"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "yahoo-finance-sectors": {
+      "id": "yahoo-finance-sectors",
+      "method": "GET",
+      "path": "/yahoo-finance/sectors",
+      "pathParams": [],
+      "queryParams": [],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "yahoo-finance-sector": {
+      "id": "yahoo-finance-sector",
+      "method": "GET",
+      "path": "/yahoo-finance/sectors/{key}",
+      "pathParams": [
+        "key"
+      ],
+      "queryParams": [],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Sector key such as technology",
+          "in": "path",
+          "name": "key",
+          "required": true,
+          "type": "string",
+          "x-example": "technology"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "yahoo-finance-ticker-actions": {
+      "id": "yahoo-finance-ticker-actions",
+      "method": "GET",
+      "path": "/yahoo-finance/ticker/{symbol}/actions",
+      "pathParams": [
+        "symbol"
+      ],
+      "queryParams": [],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Yahoo Finance symbol such as AAPL",
+          "in": "path",
+          "name": "symbol",
+          "required": true,
+          "type": "string",
+          "x-example": "AAPL"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "yahoo-finance-ticker-analysts": {
+      "id": "yahoo-finance-ticker-analysts",
+      "method": "GET",
+      "path": "/yahoo-finance/ticker/{symbol}/analysts",
+      "pathParams": [
+        "symbol"
+      ],
+      "queryParams": [],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Yahoo Finance symbol such as AAPL",
+          "in": "path",
+          "name": "symbol",
+          "required": true,
+          "type": "string",
+          "x-example": "AAPL"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "yahoo-finance-ticker-calendar": {
+      "id": "yahoo-finance-ticker-calendar",
+      "method": "GET",
+      "path": "/yahoo-finance/ticker/{symbol}/calendar",
+      "pathParams": [
+        "symbol"
+      ],
+      "queryParams": [],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Yahoo Finance symbol such as AAPL",
+          "in": "path",
+          "name": "symbol",
+          "required": true,
+          "type": "string",
+          "x-example": "AAPL"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "yahoo-finance-ticker-capital-gains": {
+      "id": "yahoo-finance-ticker-capital-gains",
+      "method": "GET",
+      "path": "/yahoo-finance/ticker/{symbol}/capital-gains",
+      "pathParams": [
+        "symbol"
+      ],
+      "queryParams": [],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Yahoo Finance symbol such as SPY",
+          "in": "path",
+          "name": "symbol",
+          "required": true,
+          "type": "string",
+          "x-example": "SPY"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "yahoo-finance-ticker-dividends": {
+      "id": "yahoo-finance-ticker-dividends",
+      "method": "GET",
+      "path": "/yahoo-finance/ticker/{symbol}/dividends",
+      "pathParams": [
+        "symbol"
+      ],
+      "queryParams": [],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Yahoo Finance symbol such as AAPL",
+          "in": "path",
+          "name": "symbol",
+          "required": true,
+          "type": "string",
+          "x-example": "AAPL"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "yahoo-finance-ticker-earnings": {
+      "id": "yahoo-finance-ticker-earnings",
+      "method": "GET",
+      "path": "/yahoo-finance/ticker/{symbol}/earnings",
+      "pathParams": [
+        "symbol"
+      ],
+      "queryParams": [],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Yahoo Finance symbol such as AAPL",
+          "in": "path",
+          "name": "symbol",
+          "required": true,
+          "type": "string",
+          "x-example": "AAPL"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "yahoo-finance-ticker-earnings-dates": {
+      "id": "yahoo-finance-ticker-earnings-dates",
+      "method": "GET",
+      "path": "/yahoo-finance/ticker/{symbol}/earnings-dates",
+      "pathParams": [
+        "symbol"
+      ],
+      "queryParams": [
+        {
+          "name": "limit",
+          "in": "query",
+          "type": "integer"
+        },
+        {
+          "name": "offset",
+          "in": "query",
+          "type": "integer"
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Yahoo Finance symbol such as AAPL",
+          "in": "path",
+          "name": "symbol",
+          "required": true,
+          "type": "string",
+          "x-example": "AAPL"
+        },
+        {
+          "description": "Result count, max 100",
+          "in": "query",
+          "name": "limit",
+          "type": "integer"
+        },
+        {
+          "description": "Result offset",
+          "in": "query",
+          "name": "offset",
+          "type": "integer"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "yahoo-finance-ticker-financials": {
+      "id": "yahoo-finance-ticker-financials",
+      "method": "GET",
+      "path": "/yahoo-finance/ticker/{symbol}/financials",
+      "pathParams": [
+        "symbol"
+      ],
+      "queryParams": [
+        {
+          "name": "statement",
+          "in": "query",
+          "type": "string",
+          "enum": [
+            "income",
+            "income-statement",
+            "balance-sheet",
+            "balance",
+            "cash-flow",
+            "cashflow"
+          ]
+        },
+        {
+          "name": "period",
+          "in": "query",
+          "type": "string",
+          "enum": [
+            "annual",
+            "quarterly",
+            "trailing"
+          ]
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Yahoo Finance symbol such as AAPL",
+          "in": "path",
+          "name": "symbol",
+          "required": true,
+          "type": "string",
+          "x-example": "AAPL"
+        },
+        {
+          "description": "Statement type. Allowed values: income (alias income-statement), balance-sheet (alias balance), cash-flow (alias cashflow)",
+          "enum": [
+            "income",
+            "income-statement",
+            "balance-sheet",
+            "balance",
+            "cash-flow",
+            "cashflow"
+          ],
+          "in": "query",
+          "name": "statement",
+          "type": "string"
+        },
+        {
+          "description": "annual, quarterly, or trailing",
+          "enum": [
+            "annual",
+            "quarterly",
+            "trailing"
+          ],
+          "in": "query",
+          "name": "period",
+          "type": "string"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "yahoo-finance-ticker-funds": {
+      "id": "yahoo-finance-ticker-funds",
+      "method": "GET",
+      "path": "/yahoo-finance/ticker/{symbol}/funds",
+      "pathParams": [
+        "symbol"
+      ],
+      "queryParams": [],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Yahoo Finance symbol such as SPY",
+          "in": "path",
+          "name": "symbol",
+          "required": true,
+          "type": "string",
+          "x-example": "SPY"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "yahoo-finance-ticker-history": {
+      "id": "yahoo-finance-ticker-history",
+      "method": "GET",
+      "path": "/yahoo-finance/ticker/{symbol}/history",
+      "pathParams": [
+        "symbol"
+      ],
+      "queryParams": [
+        {
+          "name": "period",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "start",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "end",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "interval",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "include_prepost",
+          "in": "query",
+          "type": "boolean"
+        },
+        {
+          "name": "include_actions",
+          "in": "query",
+          "type": "boolean"
+        },
+        {
+          "name": "auto_adjust",
+          "in": "query",
+          "type": "boolean"
+        },
+        {
+          "name": "back_adjust",
+          "in": "query",
+          "type": "boolean"
+        },
+        {
+          "name": "keepna",
+          "in": "query",
+          "type": "boolean"
+        },
+        {
+          "name": "rounding",
+          "in": "query",
+          "type": "boolean"
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Yahoo Finance symbol such as AAPL",
+          "in": "path",
+          "name": "symbol",
+          "required": true,
+          "type": "string",
+          "x-example": "AAPL"
+        },
+        {
+          "description": "Range such as 1d, 1mo, 1y, max",
+          "in": "query",
+          "name": "period",
+          "type": "string"
+        },
+        {
+          "description": "Unix seconds, RFC3339, or YYYY-MM-DD",
+          "in": "query",
+          "name": "start",
+          "type": "string"
+        },
+        {
+          "description": "Unix seconds, RFC3339, or YYYY-MM-DD",
+          "in": "query",
+          "name": "end",
+          "type": "string"
+        },
+        {
+          "description": "Interval such as 1d, 1h, 5m",
+          "in": "query",
+          "name": "interval",
+          "type": "string"
+        },
+        {
+          "description": "Include pre/post market data",
+          "in": "query",
+          "name": "include_prepost",
+          "type": "boolean"
+        },
+        {
+          "description": "Include dividends, splits, and capital gains",
+          "in": "query",
+          "name": "include_actions",
+          "type": "boolean"
+        },
+        {
+          "description": "Adjust OHLC prices with adjusted close",
+          "in": "query",
+          "name": "auto_adjust",
+          "type": "boolean"
+        },
+        {
+          "description": "Back-adjust OHLC prices while keeping close",
+          "in": "query",
+          "name": "back_adjust",
+          "type": "boolean"
+        },
+        {
+          "description": "Keep fully empty chart rows",
+          "in": "query",
+          "name": "keepna",
+          "type": "boolean"
+        },
+        {
+          "description": "Round prices to two decimals",
+          "in": "query",
+          "name": "rounding",
+          "type": "boolean"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "yahoo-finance-ticker-history-metadata": {
+      "id": "yahoo-finance-ticker-history-metadata",
+      "method": "GET",
+      "path": "/yahoo-finance/ticker/{symbol}/history-metadata",
+      "pathParams": [
+        "symbol"
+      ],
+      "queryParams": [],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Yahoo Finance symbol such as AAPL",
+          "in": "path",
+          "name": "symbol",
+          "required": true,
+          "type": "string",
+          "x-example": "AAPL"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "yahoo-finance-ticker-holders": {
+      "id": "yahoo-finance-ticker-holders",
+      "method": "GET",
+      "path": "/yahoo-finance/ticker/{symbol}/holders",
+      "pathParams": [
+        "symbol"
+      ],
+      "queryParams": [],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Yahoo Finance symbol such as AAPL",
+          "in": "path",
+          "name": "symbol",
+          "required": true,
+          "type": "string",
+          "x-example": "AAPL"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "yahoo-finance-ticker-info": {
+      "id": "yahoo-finance-ticker-info",
+      "method": "GET",
+      "path": "/yahoo-finance/ticker/{symbol}/info",
+      "pathParams": [
+        "symbol"
+      ],
+      "queryParams": [],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Yahoo Finance symbol such as AAPL",
+          "in": "path",
+          "name": "symbol",
+          "required": true,
+          "type": "string",
+          "x-example": "AAPL"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "yahoo-finance-ticker-isin": {
+      "id": "yahoo-finance-ticker-isin",
+      "method": "GET",
+      "path": "/yahoo-finance/ticker/{symbol}/isin",
+      "pathParams": [
+        "symbol"
+      ],
+      "queryParams": [],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Yahoo Finance symbol such as AAPL",
+          "in": "path",
+          "name": "symbol",
+          "required": true,
+          "type": "string",
+          "x-example": "AAPL"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "yahoo-finance-ticker-news": {
+      "id": "yahoo-finance-ticker-news",
+      "method": "GET",
+      "path": "/yahoo-finance/ticker/{symbol}/news",
+      "pathParams": [
+        "symbol"
+      ],
+      "queryParams": [
+        {
+          "name": "count",
+          "in": "query",
+          "type": "integer"
+        },
+        {
+          "name": "tab",
+          "in": "query",
+          "type": "string"
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Yahoo Finance symbol such as AAPL",
+          "in": "path",
+          "name": "symbol",
+          "required": true,
+          "type": "string",
+          "x-example": "AAPL"
+        },
+        {
+          "description": "News result count",
+          "in": "query",
+          "name": "count",
+          "type": "integer"
+        },
+        {
+          "description": "News tab: news, all, or press_releases",
+          "in": "query",
+          "name": "tab",
+          "type": "string"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "yahoo-finance-ticker-options": {
+      "id": "yahoo-finance-ticker-options",
+      "method": "GET",
+      "path": "/yahoo-finance/ticker/{symbol}/options",
+      "pathParams": [
+        "symbol"
+      ],
+      "queryParams": [],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Yahoo Finance symbol such as AAPL",
+          "in": "path",
+          "name": "symbol",
+          "required": true,
+          "type": "string",
+          "x-example": "AAPL"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "yahoo-finance-ticker-options-expiration": {
+      "id": "yahoo-finance-ticker-options-expiration",
+      "method": "GET",
+      "path": "/yahoo-finance/ticker/{symbol}/options/{expiration}",
+      "pathParams": [
+        "symbol",
+        "expiration"
+      ],
+      "queryParams": [],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Yahoo Finance symbol such as AAPL",
+          "in": "path",
+          "name": "symbol",
+          "required": true,
+          "type": "string",
+          "x-example": "AAPL"
+        },
+        {
+          "description": "Unix expiration timestamp",
+          "in": "path",
+          "name": "expiration",
+          "required": true,
+          "type": "string",
+          "x-example": "1863475200"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "yahoo-finance-ticker-quote": {
+      "id": "yahoo-finance-ticker-quote",
+      "method": "GET",
+      "path": "/yahoo-finance/ticker/{symbol}/quote",
+      "pathParams": [
+        "symbol"
+      ],
+      "queryParams": [],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Yahoo Finance symbol such as AAPL",
+          "in": "path",
+          "name": "symbol",
+          "required": true,
+          "type": "string",
+          "x-example": "AAPL"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "yahoo-finance-ticker-sec-filings": {
+      "id": "yahoo-finance-ticker-sec-filings",
+      "method": "GET",
+      "path": "/yahoo-finance/ticker/{symbol}/sec-filings",
+      "pathParams": [
+        "symbol"
+      ],
+      "queryParams": [],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Yahoo Finance symbol such as AAPL",
+          "in": "path",
+          "name": "symbol",
+          "required": true,
+          "type": "string",
+          "x-example": "AAPL"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "yahoo-finance-ticker-shares": {
+      "id": "yahoo-finance-ticker-shares",
+      "method": "GET",
+      "path": "/yahoo-finance/ticker/{symbol}/shares",
+      "pathParams": [
+        "symbol"
+      ],
+      "queryParams": [],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Yahoo Finance symbol such as AAPL",
+          "in": "path",
+          "name": "symbol",
+          "required": true,
+          "type": "string",
+          "x-example": "AAPL"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "yahoo-finance-ticker-shares-full": {
+      "id": "yahoo-finance-ticker-shares-full",
+      "method": "GET",
+      "path": "/yahoo-finance/ticker/{symbol}/shares-full",
+      "pathParams": [
+        "symbol"
+      ],
+      "queryParams": [
+        {
+          "name": "start",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "end",
+          "in": "query",
+          "type": "string"
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Yahoo Finance symbol such as AAPL",
+          "in": "path",
+          "name": "symbol",
+          "required": true,
+          "type": "string",
+          "x-example": "AAPL"
+        },
+        {
+          "description": "Start date as YYYY-MM-DD, RFC3339, or Unix seconds",
+          "in": "query",
+          "name": "start",
+          "type": "string"
+        },
+        {
+          "description": "End date as YYYY-MM-DD, RFC3339, or Unix seconds",
+          "in": "query",
+          "name": "end",
+          "type": "string"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "yahoo-finance-ticker-splits": {
+      "id": "yahoo-finance-ticker-splits",
+      "method": "GET",
+      "path": "/yahoo-finance/ticker/{symbol}/splits",
+      "pathParams": [
+        "symbol"
+      ],
+      "queryParams": [],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Yahoo Finance symbol such as AAPL",
+          "in": "path",
+          "name": "symbol",
+          "required": true,
+          "type": "string",
+          "x-example": "AAPL"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "yahoo-finance-ticker-sustainability": {
+      "id": "yahoo-finance-ticker-sustainability",
+      "method": "GET",
+      "path": "/yahoo-finance/ticker/{symbol}/sustainability",
+      "pathParams": [
+        "symbol"
+      ],
+      "queryParams": [],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Yahoo Finance symbol such as AAPL",
+          "in": "path",
+          "name": "symbol",
+          "required": true,
+          "type": "string",
+          "x-example": "AAPL"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "yahoo-finance-ticker-valuation": {
+      "id": "yahoo-finance-ticker-valuation",
+      "method": "GET",
+      "path": "/yahoo-finance/ticker/{symbol}/valuation",
+      "pathParams": [
+        "symbol"
+      ],
+      "queryParams": [],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Yahoo Finance symbol such as AAPL",
+          "in": "path",
+          "name": "symbol",
+          "required": true,
+          "type": "string",
+          "x-example": "AAPL"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "yahoo-finance-trending": {
+      "id": "yahoo-finance-trending",
+      "method": "GET",
+      "path": "/yahoo-finance/trending/{region}",
+      "pathParams": [
+        "region"
+      ],
+      "queryParams": [
+        {
+          "name": "count",
+          "in": "query",
+          "type": "integer"
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Region such as US",
+          "in": "path",
+          "name": "region",
+          "required": true,
+          "type": "string",
+          "x-example": "US"
+        },
+        {
+          "description": "Symbol count",
+          "in": "query",
+          "name": "count",
+          "type": "integer"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    }
+  }
+}

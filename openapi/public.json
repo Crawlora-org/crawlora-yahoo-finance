@@ -1,0 +1,3940 @@
+{
+  "basePath": "/api/v1",
+  "definitions": {
+    "app.Response": {
+      "description": "The Response struct is used for wrapping the API response with a code, message, and data.",
+      "properties": {
+        "code": {
+          "description": "Code is the HTTP status code or a custom code used to indicate the result of the request\n@example 200",
+          "type": "integer"
+        },
+        "data": {
+          "description": "Data is the response data (can be any object or null)\n@example {\"id\": 1, \"name\": \"John Doe\"}"
+        },
+        "msg": {
+          "description": "Msg is the message that describes the result of the request\n@example \"Request successful\""
+        }
+      },
+      "type": "object"
+    },
+    "yahoofinance.ActionEvents": {
+      "properties": {
+        "capital_gains": {
+          "description": "Capital gain distributions in the period.",
+          "items": {
+            "additionalProperties": {},
+            "type": "object"
+          },
+          "type": "array"
+        },
+        "dividends": {
+          "description": "Dividend payments in the period.",
+          "items": {
+            "additionalProperties": {},
+            "type": "object"
+          },
+          "type": "array"
+        },
+        "splits": {
+          "description": "Stock splits in the period.",
+          "items": {
+            "additionalProperties": {},
+            "type": "object"
+          },
+          "type": "array"
+        }
+      },
+      "type": "object"
+    },
+    "yahoofinance.CalendarResponse": {
+      "properties": {
+        "end": {
+          "description": "Last date covered, as YYYY-MM-DD.",
+          "example": "2026-05-27",
+          "type": "string"
+        },
+        "limit": {
+          "description": "Maximum number of rows returned.",
+          "example": 12,
+          "type": "integer"
+        },
+        "offset": {
+          "description": "Zero-based offset of the first row.",
+          "example": 0,
+          "type": "integer"
+        },
+        "rows": {
+          "description": "Calendar entries, one object per row, with the columns Yahoo Finance shows.",
+          "items": {
+            "additionalProperties": {},
+            "type": "object"
+          },
+          "type": "array"
+        },
+        "start": {
+          "description": "First date covered, as YYYY-MM-DD.",
+          "example": "2026-05-20",
+          "type": "string"
+        },
+        "type": {
+          "description": "Calendar returned, for example `earnings`.",
+          "example": "earnings",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "yahoofinance.CalendarsResponse": {
+      "properties": {
+        "calendars": {
+          "description": "Names of the available calendars.",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        }
+      },
+      "type": "object"
+    },
+    "yahoofinance.DomainListResponse": {
+      "properties": {
+        "items": {
+          "description": "Sectors or industries in the list.",
+          "items": {
+            "$ref": "#/definitions/yahoofinance.DomainRef"
+          },
+          "type": "array"
+        }
+      },
+      "type": "object"
+    },
+    "yahoofinance.DomainRef": {
+      "properties": {
+        "key": {
+          "description": "Identifier of the sector or industry. Use it with the matching endpoint.",
+          "example": "technology",
+          "type": "string"
+        },
+        "name": {
+          "description": "Display name of the sector or industry.",
+          "example": "Technology",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "yahoofinance.DownloadRequest": {
+      "properties": {
+        "auto_adjust": {
+          "type": "boolean"
+        },
+        "back_adjust": {
+          "type": "boolean"
+        },
+        "end": {
+          "type": "string"
+        },
+        "include_actions": {
+          "type": "boolean"
+        },
+        "include_prepost": {
+          "type": "boolean"
+        },
+        "interval": {
+          "type": "string"
+        },
+        "keepna": {
+          "type": "boolean"
+        },
+        "period": {
+          "type": "string"
+        },
+        "rounding": {
+          "type": "boolean"
+        },
+        "start": {
+          "type": "string"
+        },
+        "symbols": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        }
+      },
+      "required": [
+        "symbols"
+      ],
+      "type": "object"
+    },
+    "yahoofinance.DownloadResponse": {
+      "properties": {
+        "results": {
+          "description": "One result per requested symbol, in request order.",
+          "items": {
+            "$ref": "#/definitions/yahoofinance.DownloadResult"
+          },
+          "type": "array"
+        }
+      },
+      "type": "object"
+    },
+    "yahoofinance.DownloadResult": {
+      "properties": {
+        "error": {
+          "description": "Message explaining why the history could not be returned. Omitted on success.",
+          "type": "string"
+        },
+        "history": {
+          "allOf": [
+            {
+              "$ref": "#/definitions/yahoofinance.HistoryResponse"
+            }
+          ],
+          "description": "Price history of the symbol. Omitted when the symbol failed."
+        },
+        "symbol": {
+          "description": "Ticker symbol this result is for.",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "yahoofinance.EarningsDatesResponse": {
+      "properties": {
+        "limit": {
+          "description": "Maximum number of rows returned.",
+          "example": 12,
+          "type": "integer"
+        },
+        "offset": {
+          "description": "Zero-based offset of the first row.",
+          "example": 0,
+          "type": "integer"
+        },
+        "rows": {
+          "description": "Earnings dates, one object per row.",
+          "items": {
+            "additionalProperties": {},
+            "type": "object"
+          },
+          "type": "array"
+        },
+        "symbol": {
+          "description": "Ticker symbol, for example `AAPL`.",
+          "example": "AAPL",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "yahoofinance.FinancialsResponse": {
+      "properties": {
+        "modules": {
+          "additionalProperties": {},
+          "description": "Statement line items grouped by section.",
+          "type": "object"
+        },
+        "period": {
+          "description": "Reporting period returned, for example `annual`.",
+          "example": "annual",
+          "type": "string"
+        },
+        "statement": {
+          "description": "Statement returned, for example `income`.",
+          "example": "income",
+          "type": "string"
+        },
+        "symbol": {
+          "description": "Ticker symbol, for example `AAPL`.",
+          "example": "AAPL",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "yahoofinance.HistoryMetadataResponse": {
+      "properties": {
+        "meta": {
+          "additionalProperties": {},
+          "description": "Metadata about the instrument and its price history, as Yahoo Finance reports it.",
+          "type": "object"
+        },
+        "symbol": {
+          "description": "Ticker symbol, for example `AAPL`.",
+          "example": "AAPL",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "yahoofinance.HistoryResponse": {
+      "properties": {
+        "events": {
+          "allOf": [
+            {
+              "$ref": "#/definitions/yahoofinance.ActionEvents"
+            }
+          ],
+          "description": "Dividends, splits and capital gains in the period. Present when actions were requested."
+        },
+        "meta": {
+          "additionalProperties": {},
+          "description": "Metadata about the instrument and the price series, as Yahoo Finance reports it.",
+          "type": "object"
+        },
+        "points": {
+          "description": "Price candles in time order.",
+          "items": {
+            "$ref": "#/definitions/yahoofinance.PricePoint"
+          },
+          "type": "array"
+        },
+        "symbol": {
+          "description": "Ticker symbol, for example `AAPL`.",
+          "example": "AAPL",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "yahoofinance.ISINResponse": {
+      "properties": {
+        "isin": {
+          "description": "International Securities Identification Number of the instrument, for example `US0378331005`.",
+          "example": "US0378331005",
+          "type": "string"
+        },
+        "symbol": {
+          "description": "Ticker symbol, for example `AAPL`.",
+          "example": "AAPL",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "yahoofinance.IndustryResponse": {
+      "properties": {
+        "key": {
+          "description": "Identifier of the industry.",
+          "example": "semiconductors",
+          "type": "string"
+        },
+        "name": {
+          "description": "Name of the industry.",
+          "example": "Semiconductors",
+          "type": "string"
+        },
+        "overview": {
+          "additionalProperties": {},
+          "description": "Summary figures for the industry.",
+          "type": "object"
+        },
+        "research_reports": {
+          "description": "Research reports about the industry.",
+          "items": {
+            "additionalProperties": {},
+            "type": "object"
+          },
+          "type": "array"
+        },
+        "sector_key": {
+          "description": "Identifier of the sector the industry belongs to.",
+          "example": "technology",
+          "type": "string"
+        },
+        "sector_name": {
+          "description": "Name of the sector the industry belongs to.",
+          "example": "Technology",
+          "type": "string"
+        },
+        "symbol": {
+          "description": "Index symbol that tracks the industry.",
+          "type": "string"
+        },
+        "top_companies": {
+          "description": "Largest companies in the industry.",
+          "items": {
+            "additionalProperties": {},
+            "type": "object"
+          },
+          "type": "array"
+        },
+        "top_growth_companies": {
+          "description": "Fastest-growing companies in the industry.",
+          "items": {
+            "additionalProperties": {},
+            "type": "object"
+          },
+          "type": "array"
+        },
+        "top_performing_companies": {
+          "description": "Best-performing companies in the industry.",
+          "items": {
+            "additionalProperties": {},
+            "type": "object"
+          },
+          "type": "array"
+        }
+      },
+      "type": "object"
+    },
+    "yahoofinance.InfoResponse": {
+      "properties": {
+        "modules": {
+          "additionalProperties": {},
+          "description": "Company and quote information grouped by section.",
+          "type": "object"
+        },
+        "symbol": {
+          "description": "Ticker symbol, for example `AAPL`.",
+          "example": "AAPL",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "yahoofinance.LookupResponse": {
+      "properties": {
+        "count": {
+          "description": "Number of documents returned.",
+          "example": 10,
+          "type": "integer"
+        },
+        "documents": {
+          "description": "Matching instruments, one object per match.",
+          "items": {
+            "additionalProperties": {},
+            "type": "object"
+          },
+          "type": "array"
+        },
+        "query": {
+          "description": "Lookup text that was run.",
+          "example": "apple",
+          "type": "string"
+        },
+        "start": {
+          "description": "Zero-based offset of the first result.",
+          "example": 0,
+          "type": "integer"
+        },
+        "total": {
+          "description": "Total number of matches reported by Yahoo Finance.",
+          "example": 10,
+          "type": "integer"
+        },
+        "type": {
+          "description": "Instrument type filter applied, for example `all`.",
+          "example": "all",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "yahoofinance.MarketStatusResponse": {
+      "properties": {
+        "market": {
+          "description": "Market code, for example `US`.",
+          "example": "US",
+          "type": "string"
+        },
+        "status": {
+          "additionalProperties": {},
+          "description": "Current trading status of the market, as Yahoo Finance reports it.",
+          "type": "object"
+        }
+      },
+      "type": "object"
+    },
+    "yahoofinance.MarketSummaryResponse": {
+      "properties": {
+        "market": {
+          "description": "Market code, for example `US`.",
+          "example": "US",
+          "type": "string"
+        },
+        "summary": {
+          "description": "Market summary entries, one object per index or instrument.",
+          "items": {
+            "additionalProperties": {},
+            "type": "object"
+          },
+          "type": "array"
+        }
+      },
+      "type": "object"
+    },
+    "yahoofinance.ModuleResponse": {
+      "properties": {
+        "modules": {
+          "additionalProperties": {},
+          "description": "Data grouped by section.",
+          "type": "object"
+        },
+        "symbol": {
+          "description": "Ticker symbol, for example `AAPL`.",
+          "example": "AAPL",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "yahoofinance.OptionExpiration": {
+      "properties": {
+        "calls": {
+          "description": "Call option contracts for this expiration.",
+          "items": {
+            "additionalProperties": {},
+            "type": "object"
+          },
+          "type": "array"
+        },
+        "expiration_date": {
+          "description": "Expiration date of the chain, in Unix seconds.",
+          "example": 1779235200,
+          "type": "integer"
+        },
+        "puts": {
+          "description": "Put option contracts for this expiration.",
+          "items": {
+            "additionalProperties": {},
+            "type": "object"
+          },
+          "type": "array"
+        }
+      },
+      "type": "object"
+    },
+    "yahoofinance.OptionsResponse": {
+      "properties": {
+        "expiration_dates": {
+          "description": "Available option expiration dates, in Unix seconds.",
+          "items": {
+            "type": "integer"
+          },
+          "type": "array"
+        },
+        "options": {
+          "description": "Option chains, one entry per expiration date.",
+          "items": {
+            "$ref": "#/definitions/yahoofinance.OptionExpiration"
+          },
+          "type": "array"
+        },
+        "symbol": {
+          "description": "Ticker symbol, for example `AAPL`.",
+          "example": "AAPL",
+          "type": "string"
+        },
+        "underlying": {
+          "additionalProperties": {},
+          "description": "Quote data of the underlying stock.",
+          "type": "object"
+        }
+      },
+      "type": "object"
+    },
+    "yahoofinance.PricePoint": {
+      "properties": {
+        "adj_close": {
+          "description": "Closing price adjusted for dividends and splits.",
+          "example": 211,
+          "type": "number"
+        },
+        "close": {
+          "description": "Closing price of the candle.",
+          "example": 211,
+          "type": "number"
+        },
+        "datetime": {
+          "description": "Start of the candle, in UTC (RFC 3339).",
+          "example": "2026-05-18T13:30:00Z",
+          "type": "string"
+        },
+        "high": {
+          "description": "Highest price of the candle.",
+          "example": 212,
+          "type": "number"
+        },
+        "low": {
+          "description": "Lowest price of the candle.",
+          "example": 209,
+          "type": "number"
+        },
+        "open": {
+          "description": "Opening price of the candle.",
+          "example": 210,
+          "type": "number"
+        },
+        "timestamp": {
+          "description": "Start of the candle, in Unix seconds.",
+          "example": 1779111000,
+          "type": "integer"
+        },
+        "volume": {
+          "description": "Number of shares traded during the candle.",
+          "example": 54200000,
+          "type": "integer"
+        }
+      },
+      "type": "object"
+    },
+    "yahoofinance.QuoteResponse": {
+      "properties": {
+        "quotes": {
+          "description": "Quote data, one object per symbol.",
+          "items": {
+            "additionalProperties": {},
+            "type": "object"
+          },
+          "type": "array"
+        },
+        "symbols": {
+          "description": "Ticker symbols that were requested.",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        }
+      },
+      "type": "object"
+    },
+    "yahoofinance.ScreenerRequest": {
+      "properties": {
+        "count": {
+          "description": "Count is the maximum number of matching quotes to return (default 25, maximum 250).",
+          "type": "integer"
+        },
+        "offset": {
+          "description": "Offset is the zero-based index of the first matching quote (default 0, maximum 10000).",
+          "type": "integer"
+        },
+        "query": {
+          "additionalProperties": {},
+          "description": "Query is required and contains Yahoo's recursive criteria tree. Combine conditions with AND or OR; leaves use an operator such as EQ or GT with operands [field, value], for example {operator: GT, operands: [dayvolume, 1000000]}. Accepted fields depend on quote_type.",
+          "type": "object"
+        },
+        "quote_type": {
+          "description": "QuoteType selects the instrument class to screen. Allowed values are EQUITY (default), ETF, and MUTUALFUND.",
+          "type": "string"
+        },
+        "sort_asc": {
+          "description": "SortAsc sorts in ascending order when true; the default is descending.",
+          "type": "boolean"
+        },
+        "sort_field": {
+          "description": "SortField selects the quote field used to order results, such as ticker or marketcap (default ticker).",
+          "type": "string"
+        }
+      },
+      "required": [
+        "query"
+      ],
+      "type": "object"
+    },
+    "yahoofinance.ScreenerResponse": {
+      "properties": {
+        "description": {
+          "description": "Description of the screener.",
+          "type": "string"
+        },
+        "id": {
+          "description": "Identifier of the screener, for example `day_gainers`.",
+          "example": "day_gainers",
+          "type": "string"
+        },
+        "meta": {
+          "additionalProperties": {},
+          "description": "Screener metadata: its canonical name and criteria details.",
+          "type": "object"
+        },
+        "quotes": {
+          "description": "Instruments that match the screener.",
+          "items": {
+            "additionalProperties": {},
+            "type": "object"
+          },
+          "type": "array"
+        },
+        "title": {
+          "description": "Display title of the screener, for example `Day Gainers`.",
+          "example": "Day Gainers",
+          "type": "string"
+        },
+        "total": {
+          "description": "Total number of instruments that match the screener.",
+          "example": 25,
+          "type": "integer"
+        }
+      },
+      "type": "object"
+    },
+    "yahoofinance.ScreenersResponse": {
+      "properties": {
+        "screeners": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        }
+      },
+      "type": "object"
+    },
+    "yahoofinance.SearchResponse": {
+      "properties": {
+        "lists": {
+          "description": "Yahoo Finance lists matching the query.",
+          "items": {
+            "additionalProperties": {},
+            "type": "object"
+          },
+          "type": "array"
+        },
+        "news": {
+          "description": "News articles matching the query.",
+          "items": {
+            "additionalProperties": {},
+            "type": "object"
+          },
+          "type": "array"
+        },
+        "query": {
+          "description": "Search text that was run.",
+          "type": "string"
+        },
+        "quotes": {
+          "description": "Ticker and company matches.",
+          "items": {
+            "additionalProperties": {},
+            "type": "object"
+          },
+          "type": "array"
+        },
+        "research": {
+          "items": {
+            "additionalProperties": {},
+            "type": "object"
+          },
+          "type": "array"
+        }
+      },
+      "type": "object"
+    },
+    "yahoofinance.SectorResponse": {
+      "properties": {
+        "industries": {
+          "items": {
+            "additionalProperties": {},
+            "type": "object"
+          },
+          "type": "array"
+        },
+        "key": {
+          "example": "technology",
+          "type": "string"
+        },
+        "name": {
+          "example": "Technology",
+          "type": "string"
+        },
+        "overview": {
+          "additionalProperties": {},
+          "type": "object"
+        },
+        "research_reports": {
+          "items": {
+            "additionalProperties": {},
+            "type": "object"
+          },
+          "type": "array"
+        },
+        "symbol": {
+          "example": "^IXT",
+          "type": "string"
+        },
+        "top_companies": {
+          "items": {
+            "additionalProperties": {},
+            "type": "object"
+          },
+          "type": "array"
+        },
+        "top_etfs": {
+          "additionalProperties": {
+            "type": "string"
+          },
+          "type": "object"
+        },
+        "top_mutual_funds": {
+          "additionalProperties": {
+            "type": "string"
+          },
+          "type": "object"
+        }
+      },
+      "type": "object"
+    },
+    "yahoofinance.SharesFullResponse": {
+      "properties": {
+        "end": {
+          "description": "Last date covered, as YYYY-MM-DD.",
+          "example": "2026-05-20",
+          "type": "string"
+        },
+        "points": {
+          "description": "Share count history, one object per data point.",
+          "items": {
+            "additionalProperties": {},
+            "type": "object"
+          },
+          "type": "array"
+        },
+        "start": {
+          "description": "First date covered, as YYYY-MM-DD.",
+          "example": "2025-01-01",
+          "type": "string"
+        },
+        "symbol": {
+          "description": "Ticker symbol, for example `AAPL`.",
+          "example": "AAPL",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "yahoofinance.SharesResponse": {
+      "properties": {
+        "shares": {
+          "additionalProperties": {},
+          "description": "Share count information, as Yahoo Finance reports it.",
+          "type": "object"
+        },
+        "symbol": {
+          "description": "Ticker symbol, for example `AAPL`.",
+          "example": "AAPL",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "yahoofinance.TrendingResponse": {
+      "properties": {
+        "count": {
+          "description": "Number of trending symbols returned.",
+          "example": 5,
+          "type": "integer"
+        },
+        "job_timestamp": {
+          "description": "Time Yahoo Finance generated the list, in Unix milliseconds.",
+          "example": 1779268508061,
+          "type": "integer"
+        },
+        "region": {
+          "description": "Region code of the trending list, for example `US`.",
+          "example": "US",
+          "type": "string"
+        },
+        "start_interval": {
+          "description": "Start of the trending interval, as a 12-digit number such as `202605200800`.",
+          "example": 202605200800,
+          "type": "integer"
+        },
+        "symbols": {
+          "description": "Trending ticker symbols.",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        }
+      },
+      "type": "object"
+    },
+    "yahoofinance.ValuationResponse": {
+      "properties": {
+        "headers": {
+          "description": "Column headers of the valuation table.",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "rows": {
+          "description": "Valuation measures, one object per row.",
+          "items": {
+            "additionalProperties": {},
+            "type": "object"
+          },
+          "type": "array"
+        },
+        "symbol": {
+          "description": "Ticker symbol, for example `AAPL`.",
+          "example": "AAPL",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "yahoofinance.actionsResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/yahoofinance.ActionEvents"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "yahoofinance.calendarResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/yahoofinance.CalendarResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "yahoofinance.calendarsResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/yahoofinance.CalendarsResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "yahoofinance.domainListResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/yahoofinance.DomainListResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "yahoofinance.downloadResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/yahoofinance.DownloadResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "yahoofinance.earningsDatesResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/yahoofinance.EarningsDatesResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "yahoofinance.financialsResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/yahoofinance.FinancialsResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "yahoofinance.historyMetadataResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/yahoofinance.HistoryMetadataResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "yahoofinance.historyResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/yahoofinance.HistoryResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "yahoofinance.industryResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/yahoofinance.IndustryResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "yahoofinance.infoResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/yahoofinance.InfoResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "yahoofinance.isinResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/yahoofinance.ISINResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "yahoofinance.lookupResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/yahoofinance.LookupResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "yahoofinance.marketStatusResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/yahoofinance.MarketStatusResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "yahoofinance.marketSummaryResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/yahoofinance.MarketSummaryResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "yahoofinance.moduleResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/yahoofinance.ModuleResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "yahoofinance.optionsResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/yahoofinance.OptionsResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "yahoofinance.quoteResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/yahoofinance.QuoteResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "yahoofinance.screenerResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/yahoofinance.ScreenerResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "yahoofinance.screenersResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/yahoofinance.ScreenersResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "yahoofinance.searchResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/yahoofinance.SearchResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "yahoofinance.sectorResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/yahoofinance.SectorResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "yahoofinance.sharesFullResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/yahoofinance.SharesFullResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "yahoofinance.sharesResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/yahoofinance.SharesResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "yahoofinance.trendingResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/yahoofinance.TrendingResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "yahoofinance.valuationResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/yahoofinance.ValuationResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    }
+  },
+  "host": "api.crawlora.net",
+  "info": {
+    "contact": {
+      "email": "support@crawlora.net",
+      "name": "API Support",
+      "url": "https://crawlora.net"
+    },
+    "description": "Crawlora is a hosted web-data and SERP API: call documented REST endpoints and get normalized JSON instead of HTML to parse — across search/SERP, maps and local, e-commerce, app stores, social, media and finance. One API key; Crawlora runs the proxy rotation, headless browsers and parsing behind the scenes. Billed pay-on-success: charged only on a successful 2xx response, 1-10 credits per call, with a free tier of 2,000 credits per month and no card. A hosted MCP server (mcp.crawlora.net/mcp) exposes the same catalog as agent tools. Search endpoints accept `q` as a universal alias for whichever search-term parameter they document (`query`, `term`, `keyword`, or Amazon's `k`), so one parameter name works across the whole catalog; an explicitly supplied documented name always wins.",
+    "license": {
+      "name": "Crawlora Terms of Service",
+      "url": "https://crawlora.net/terms"
+    },
+    "termsOfService": "https://crawlora.net/terms",
+    "title": "Crawlora API",
+    "version": "1.2",
+    "x-logo": {
+      "altText": "Crawlora",
+      "backgroundColor": "#FFFFFF",
+      "url": "https://raw.githubusercontent.com/Crawlora-org/crawlora-mcp/main/assets/logo-400x400.png"
+    }
+  },
+  "paths": {
+    "/yahoo-finance/calendars": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Lists the Yahoo Finance calendar types available through the API: `earnings`, `ipo`, `economic-events` and `splits`. The list is static. Takes no parameters.",
+        "operationId": "yahoo-finance-calendars",
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/yahoofinance.calendarsResponseDoc"
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Yahoo Finance calendar types",
+        "tags": [
+          "yahoo-finance"
+        ]
+      }
+    },
+    "/yahoo-finance/calendars/{type}": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Returns Yahoo Finance calendar rows for the path `type`: `earnings`, `ipo`, `economic-events` or `splits`. Narrow with `start` and `end` (YYYY-MM-DD, RFC3339 or Unix seconds) and page with `limit` (max 100) and `offset`. For `earnings` only, `market_cap` sets a minimum and `filter_most_active` (default true) filters. The response echoes the window and paging with the `rows`.",
+        "operationId": "yahoo-finance-calendar",
+        "parameters": [
+          {
+            "description": "Calendar type: earnings, ipo, economic-events, or splits",
+            "enum": [
+              "earnings",
+              "ipo",
+              "economic-events",
+              "splits"
+            ],
+            "in": "path",
+            "name": "type",
+            "required": true,
+            "type": "string",
+            "x-example": "earnings"
+          },
+          {
+            "description": "Start date as YYYY-MM-DD, RFC3339, or Unix seconds",
+            "in": "query",
+            "name": "start",
+            "type": "string"
+          },
+          {
+            "description": "End date as YYYY-MM-DD, RFC3339, or Unix seconds",
+            "in": "query",
+            "name": "end",
+            "type": "string"
+          },
+          {
+            "description": "Result count, max 100",
+            "in": "query",
+            "name": "limit",
+            "type": "integer"
+          },
+          {
+            "description": "Result offset",
+            "in": "query",
+            "name": "offset",
+            "type": "integer"
+          },
+          {
+            "description": "Earnings-only market cap minimum",
+            "in": "query",
+            "name": "market_cap",
+            "type": "number"
+          },
+          {
+            "description": "Earnings-only most-active filter, default true",
+            "in": "query",
+            "name": "filter_most_active",
+            "type": "boolean"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/yahoofinance.calendarResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Yahoo Finance calendar results",
+        "tags": [
+          "yahoo-finance"
+        ]
+      }
+    },
+    "/yahoo-finance/download": {
+      "post": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Returns historical prices for up to 25 symbols in one POST. The body requires `symbols`; `period`, `start`, `end`, `interval`, `include_prepost` and `include_actions` are optional. Each result is one symbol, with price points (open, high, low, close, adjusted close, volume) and dividend, split and capital-gain events, or an `error` for that symbol.",
+        "operationId": "yahoo-finance-download",
+        "parameters": [
+          {
+            "description": "Batch download request",
+            "in": "body",
+            "name": "request",
+            "required": true,
+            "schema": {
+              "$ref": "#/definitions/yahoofinance.DownloadRequest"
+            }
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/yahoofinance.downloadResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Yahoo Finance batch historical prices",
+        "tags": [
+          "yahoo-finance"
+        ]
+      }
+    },
+    "/yahoo-finance/industries": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Lists the Yahoo Finance industries, each with a `key` and a `name`. It takes no parameters. Pass a returned `key` to `/yahoo-finance/industries/{key}` for that industry's detail.",
+        "operationId": "yahoo-finance-industries",
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/yahoofinance.domainListResponseDoc"
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Yahoo Finance industries",
+        "tags": [
+          "yahoo-finance"
+        ]
+      }
+    },
+    "/yahoo-finance/industries/{key}": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Returns Yahoo Finance detail for one industry `key` such as `semiconductors`: name, overview, its parent sector (`sector_key`, `sector_name`), top companies, top performing companies, top growth companies and research reports. Valid keys come from `/yahoo-finance/industries`.",
+        "operationId": "yahoo-finance-industry",
+        "parameters": [
+          {
+            "description": "Industry key such as semiconductors",
+            "in": "path",
+            "name": "key",
+            "required": true,
+            "type": "string",
+            "x-example": "semiconductors"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/yahoofinance.industryResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Yahoo Finance industry detail",
+        "tags": [
+          "yahoo-finance"
+        ]
+      }
+    },
+    "/yahoo-finance/lookup": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Looks up instruments on Yahoo Finance by ticker symbol or company name, optionally filtered to one type: equity, ETF, mutual fund, index, future, currency or cryptocurrency. Page with `count` and `start`. Returns the matching instruments, each with its symbol, short name, quote type and exchange, and the total.",
+        "operationId": "yahoo-finance-lookup",
+        "parameters": [
+          {
+            "description": "Ticker symbol or company name",
+            "in": "query",
+            "name": "query",
+            "required": true,
+            "type": "string",
+            "x-example": "apple"
+          },
+          {
+            "description": "Instrument type filter",
+            "enum": [
+              "all",
+              "equity",
+              "etf",
+              "mutualfund",
+              "index",
+              "future",
+              "currency",
+              "cryptocurrency"
+            ],
+            "in": "query",
+            "name": "type",
+            "type": "string"
+          },
+          {
+            "description": "Result count",
+            "in": "query",
+            "name": "count",
+            "type": "integer"
+          },
+          {
+            "description": "Result offset",
+            "in": "query",
+            "name": "start",
+            "type": "integer"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/yahoofinance.lookupResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Yahoo Finance lookup",
+        "tags": [
+          "yahoo-finance"
+        ]
+      }
+    },
+    "/yahoo-finance/market/{market}/status": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Returns whether a Yahoo Finance market is open or closed, for the path `market` such as `US`. The response has `market` and a `status` object with the market id, name and its current open or closed state.",
+        "operationId": "yahoo-finance-market-status",
+        "parameters": [
+          {
+            "description": "Market such as US",
+            "in": "path",
+            "name": "market",
+            "required": true,
+            "type": "string",
+            "x-example": "US"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/yahoofinance.marketStatusResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Yahoo Finance market status",
+        "tags": [
+          "yahoo-finance"
+        ]
+      }
+    },
+    "/yahoo-finance/market/{market}/summary": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Returns the market summary rows for a Yahoo Finance `market` such as `US`, as a `summary` list of instruments, each with fields such as `symbol` and `shortName`.",
+        "operationId": "yahoo-finance-market-summary",
+        "parameters": [
+          {
+            "description": "Market such as US",
+            "in": "path",
+            "name": "market",
+            "required": true,
+            "type": "string",
+            "x-example": "US"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/yahoofinance.marketSummaryResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Yahoo Finance market summary",
+        "tags": [
+          "yahoo-finance"
+        ]
+      }
+    },
+    "/yahoo-finance/screener": {
+      "post": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Runs a custom Yahoo Finance screen from a JSON body. `query` is a tree of `operator` and `operands`: combine conditions with `AND` or `OR`, and compare a field to a value with operators such as `EQ` or `GT`. Screen equities (default), ETFs or mutual funds with `quote_type`, and page and sort with `count`, `offset`, `sort_field` and `sort_asc`. Returns the matching quotes and the total.",
+        "operationId": "yahoo-finance-screener-custom",
+        "parameters": [
+          {
+            "description": "JSON body for a custom screen. The query field is required; quote_type, count, offset, sort_field, and sort_asc are optional.",
+            "in": "body",
+            "name": "request",
+            "required": true,
+            "schema": {
+              "$ref": "#/definitions/yahoofinance.ScreenerRequest"
+            }
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/yahoofinance.screenerResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Yahoo Finance custom screener",
+        "tags": [
+          "yahoo-finance"
+        ]
+      }
+    },
+    "/yahoo-finance/screener/{id}": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Runs a predefined Yahoo Finance screener by `id`, such as `day_gainers` or `most_actives`. `count` and `offset` page the results; `sort_field` and `sort_asc` change the order. The response has the screener `title`, `description`, `total`, `meta` and the matching `quotes`. Valid ids come from `/yahoo-finance/screeners`.",
+        "operationId": "yahoo-finance-screener",
+        "parameters": [
+          {
+            "description": "Predefined screener id",
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "type": "string",
+            "x-example": "day_gainers"
+          },
+          {
+            "description": "Result count",
+            "in": "query",
+            "name": "count",
+            "type": "integer"
+          },
+          {
+            "description": "Result offset",
+            "in": "query",
+            "name": "offset",
+            "type": "integer"
+          },
+          {
+            "description": "Sort field for offset/customized runs",
+            "in": "query",
+            "name": "sort_field",
+            "type": "string"
+          },
+          {
+            "description": "Sort ascending",
+            "in": "query",
+            "name": "sort_asc",
+            "type": "boolean"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/yahoofinance.screenerResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Yahoo Finance predefined screener results",
+        "tags": [
+          "yahoo-finance"
+        ]
+      }
+    },
+    "/yahoo-finance/screeners": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Lists the predefined Yahoo Finance screeners that can be run, such as `day_gainers`, `day_losers` and `most_actives`, as a `screeners` list of ids. It takes no parameters. Pass an id to `/yahoo-finance/screener/{id}`.",
+        "operationId": "yahoo-finance-screeners",
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/yahoofinance.screenersResponseDoc"
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Yahoo Finance predefined screeners",
+        "tags": [
+          "yahoo-finance"
+        ]
+      }
+    },
+    "/yahoo-finance/search": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Searches Yahoo Finance for the required `q`, a ticker symbol or company name, and returns matching `quotes`, `news` and `lists`, plus `research` reports when `include_research` is set and Yahoo returns them. `quotes_count`, `news_count` and `lists_count` set how many of each; `enable_fuzzy_query` turns on fuzzy matching.",
+        "operationId": "yahoo-finance-search",
+        "parameters": [
+          {
+            "description": "Ticker symbol or company name",
+            "in": "query",
+            "name": "q",
+            "required": true,
+            "type": "string",
+            "x-example": "apple"
+          },
+          {
+            "description": "Quote result count",
+            "in": "query",
+            "name": "quotes_count",
+            "type": "integer"
+          },
+          {
+            "description": "News result count",
+            "in": "query",
+            "name": "news_count",
+            "type": "integer"
+          },
+          {
+            "description": "List result count",
+            "in": "query",
+            "name": "lists_count",
+            "type": "integer"
+          },
+          {
+            "description": "Include research reports when Yahoo returns them",
+            "in": "query",
+            "name": "include_research",
+            "type": "boolean"
+          },
+          {
+            "description": "Enable fuzzy matching",
+            "in": "query",
+            "name": "enable_fuzzy_query",
+            "type": "boolean"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/yahoofinance.searchResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Yahoo Finance search",
+        "tags": [
+          "yahoo-finance"
+        ]
+      }
+    },
+    "/yahoo-finance/sectors": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Lists the Yahoo Finance sectors, each with a `key` and a `name`. It takes no parameters. Use a returned `key` with `/yahoo-finance/sectors/{key}` to get that sector's companies, funds and industries.",
+        "operationId": "yahoo-finance-sectors",
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/yahoofinance.domainListResponseDoc"
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Yahoo Finance sectors",
+        "tags": [
+          "yahoo-finance"
+        ]
+      }
+    },
+    "/yahoo-finance/sectors/{key}": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Returns Yahoo Finance detail for one sector `key` such as `technology`: name, overview, top companies, top ETFs, top mutual funds, the sector's industries and research reports. Valid keys come from `/yahoo-finance/sectors`.",
+        "operationId": "yahoo-finance-sector",
+        "parameters": [
+          {
+            "description": "Sector key such as technology",
+            "in": "path",
+            "name": "key",
+            "required": true,
+            "type": "string",
+            "x-example": "technology"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/yahoofinance.sectorResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Yahoo Finance sector detail",
+        "tags": [
+          "yahoo-finance"
+        ]
+      }
+    },
+    "/yahoo-finance/ticker/{symbol}/actions": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Returns the corporate actions for a Yahoo Finance `symbol` such as `AAPL`: `dividends`, `splits` and `capital_gains`. Dividend and capital-gain entries carry a Unix timestamp and an amount; split entries carry a ratio such as `4:1`.",
+        "operationId": "yahoo-finance-ticker-actions",
+        "parameters": [
+          {
+            "description": "Yahoo Finance symbol such as AAPL",
+            "in": "path",
+            "name": "symbol",
+            "required": true,
+            "type": "string",
+            "x-example": "AAPL"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/yahoofinance.actionsResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Yahoo Finance corporate actions",
+        "tags": [
+          "yahoo-finance"
+        ]
+      }
+    },
+    "/yahoo-finance/ticker/{symbol}/analysts": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Returns analyst data for a Yahoo Finance `symbol` such as `AAPL`, as `modules` keyed by Yahoo module name: recommendation trend, upgrade and downgrade history, price targets and estimates, where Yahoo provides them.",
+        "operationId": "yahoo-finance-ticker-analysts",
+        "parameters": [
+          {
+            "description": "Yahoo Finance symbol such as AAPL",
+            "in": "path",
+            "name": "symbol",
+            "required": true,
+            "type": "string",
+            "x-example": "AAPL"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/yahoofinance.moduleResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Yahoo Finance analyst data",
+        "tags": [
+          "yahoo-finance"
+        ]
+      }
+    },
+    "/yahoo-finance/ticker/{symbol}/calendar": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Returns the calendar events Yahoo Finance holds for a `symbol` such as `AAPL`, under `modules.calendarEvents`. The response echoes the `symbol`, and the symbol is the only input.",
+        "operationId": "yahoo-finance-ticker-calendar",
+        "parameters": [
+          {
+            "description": "Yahoo Finance symbol such as AAPL",
+            "in": "path",
+            "name": "symbol",
+            "required": true,
+            "type": "string",
+            "x-example": "AAPL"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/yahoofinance.moduleResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Yahoo Finance calendar",
+        "tags": [
+          "yahoo-finance"
+        ]
+      }
+    },
+    "/yahoo-finance/ticker/{symbol}/capital-gains": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Returns capital gain events for a Yahoo Finance `symbol`, mainly ETFs and mutual funds such as `SPY`, each with a Unix timestamp and an amount, when Yahoo provides them. The response object also has `dividends` and `splits` fields.",
+        "operationId": "yahoo-finance-ticker-capital-gains",
+        "parameters": [
+          {
+            "description": "Yahoo Finance symbol such as SPY",
+            "in": "path",
+            "name": "symbol",
+            "required": true,
+            "type": "string",
+            "x-example": "SPY"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/yahoofinance.actionsResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Yahoo Finance capital gains",
+        "tags": [
+          "yahoo-finance"
+        ]
+      }
+    },
+    "/yahoo-finance/ticker/{symbol}/dividends": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Returns the dividend events for a Yahoo Finance `symbol` such as `AAPL`, each with a Unix timestamp and an amount. The response object also has `splits` and `capital_gains` fields.",
+        "operationId": "yahoo-finance-ticker-dividends",
+        "parameters": [
+          {
+            "description": "Yahoo Finance symbol such as AAPL",
+            "in": "path",
+            "name": "symbol",
+            "required": true,
+            "type": "string",
+            "x-example": "AAPL"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/yahoofinance.actionsResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Yahoo Finance dividends",
+        "tags": [
+          "yahoo-finance"
+        ]
+      }
+    },
+    "/yahoo-finance/ticker/{symbol}/earnings": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Returns the Yahoo Finance earnings modules for a `symbol` such as `AAPL`, including `earnings` and `earningsTrend`, under `modules`. The response echoes the `symbol`, and the symbol is the only input.",
+        "operationId": "yahoo-finance-ticker-earnings",
+        "parameters": [
+          {
+            "description": "Yahoo Finance symbol such as AAPL",
+            "in": "path",
+            "name": "symbol",
+            "required": true,
+            "type": "string",
+            "x-example": "AAPL"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/yahoofinance.moduleResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Yahoo Finance earnings",
+        "tags": [
+          "yahoo-finance"
+        ]
+      }
+    },
+    "/yahoo-finance/ticker/{symbol}/earnings-dates": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Returns earnings-date rows for a Yahoo Finance `symbol`, taken from Yahoo's earnings calendar table. `limit` (max 100) and `offset` page the rows. Each row is keyed by the table's column names, such as `Earnings Date`. Returns an upstream error when Yahoo does not serve the table.",
+        "operationId": "yahoo-finance-ticker-earnings-dates",
+        "parameters": [
+          {
+            "description": "Yahoo Finance symbol such as AAPL",
+            "in": "path",
+            "name": "symbol",
+            "required": true,
+            "type": "string",
+            "x-example": "AAPL"
+          },
+          {
+            "description": "Result count, max 100",
+            "in": "query",
+            "name": "limit",
+            "type": "integer"
+          },
+          {
+            "description": "Result offset",
+            "in": "query",
+            "name": "offset",
+            "type": "integer"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/yahoofinance.earningsDatesResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Yahoo Finance earnings dates",
+        "tags": [
+          "yahoo-finance"
+        ]
+      }
+    },
+    "/yahoo-finance/ticker/{symbol}/financials": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Returns financial statement data for a Yahoo Finance `symbol`. `statement` picks `income`, `balance-sheet` or `cash-flow` (aliases `income-statement`, `balance` and `cashflow` also work) and `period` picks `annual`, `quarterly` or `trailing`; trailing is supported for income and cash flow only. The response echoes `statement` and `period`, with the data under `modules`.",
+        "operationId": "yahoo-finance-ticker-financials",
+        "parameters": [
+          {
+            "description": "Yahoo Finance symbol such as AAPL",
+            "in": "path",
+            "name": "symbol",
+            "required": true,
+            "type": "string",
+            "x-example": "AAPL"
+          },
+          {
+            "description": "Statement type. Allowed values: income (alias income-statement), balance-sheet (alias balance), cash-flow (alias cashflow)",
+            "enum": [
+              "income",
+              "income-statement",
+              "balance-sheet",
+              "balance",
+              "cash-flow",
+              "cashflow"
+            ],
+            "in": "query",
+            "name": "statement",
+            "type": "string"
+          },
+          {
+            "description": "annual, quarterly, or trailing",
+            "enum": [
+              "annual",
+              "quarterly",
+              "trailing"
+            ],
+            "in": "query",
+            "name": "period",
+            "type": "string"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/yahoofinance.financialsResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Yahoo Finance financial statements",
+        "tags": [
+          "yahoo-finance"
+        ]
+      }
+    },
+    "/yahoo-finance/ticker/{symbol}/funds": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Returns fund data for an ETF or mutual fund `symbol` such as `SPY`, under `modules`: the fund profile, top holdings, equity holdings, bond holdings and sector weightings.",
+        "operationId": "yahoo-finance-ticker-funds",
+        "parameters": [
+          {
+            "description": "Yahoo Finance symbol such as SPY",
+            "in": "path",
+            "name": "symbol",
+            "required": true,
+            "type": "string",
+            "x-example": "SPY"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/yahoofinance.moduleResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Yahoo Finance fund data",
+        "tags": [
+          "yahoo-finance"
+        ]
+      }
+    },
+    "/yahoo-finance/ticker/{symbol}/history": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Returns price points for a Yahoo Finance `symbol`: open, high, low, close, adjusted close and volume with timestamps. Use `period` (default `1mo`, up to `max`) or `start` and `end`, which override it. `interval` sets the candle size (default `1d`; intraday covers recent ranges only). `include_actions` adds dividend, split and capital-gain `events`.",
+        "operationId": "yahoo-finance-ticker-history",
+        "parameters": [
+          {
+            "description": "Yahoo Finance symbol such as AAPL",
+            "in": "path",
+            "name": "symbol",
+            "required": true,
+            "type": "string",
+            "x-example": "AAPL"
+          },
+          {
+            "description": "Range such as 1d, 1mo, 1y, max",
+            "in": "query",
+            "name": "period",
+            "type": "string"
+          },
+          {
+            "description": "Unix seconds, RFC3339, or YYYY-MM-DD",
+            "in": "query",
+            "name": "start",
+            "type": "string"
+          },
+          {
+            "description": "Unix seconds, RFC3339, or YYYY-MM-DD",
+            "in": "query",
+            "name": "end",
+            "type": "string"
+          },
+          {
+            "description": "Interval such as 1d, 1h, 5m",
+            "in": "query",
+            "name": "interval",
+            "type": "string"
+          },
+          {
+            "description": "Include pre/post market data",
+            "in": "query",
+            "name": "include_prepost",
+            "type": "boolean"
+          },
+          {
+            "description": "Include dividends, splits, and capital gains",
+            "in": "query",
+            "name": "include_actions",
+            "type": "boolean"
+          },
+          {
+            "description": "Adjust OHLC prices with adjusted close",
+            "in": "query",
+            "name": "auto_adjust",
+            "type": "boolean"
+          },
+          {
+            "description": "Back-adjust OHLC prices while keeping close",
+            "in": "query",
+            "name": "back_adjust",
+            "type": "boolean"
+          },
+          {
+            "description": "Keep fully empty chart rows",
+            "in": "query",
+            "name": "keepna",
+            "type": "boolean"
+          },
+          {
+            "description": "Round prices to two decimals",
+            "in": "query",
+            "name": "rounding",
+            "type": "boolean"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/yahoofinance.historyResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Yahoo Finance historical prices",
+        "tags": [
+          "yahoo-finance"
+        ]
+      }
+    },
+    "/yahoo-finance/ticker/{symbol}/history-metadata": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Returns the chart metadata Yahoo Finance holds for a `symbol` such as `AAPL`, in `meta`, for example `currency` and `exchangeName`. The symbol is the only input.",
+        "operationId": "yahoo-finance-ticker-history-metadata",
+        "parameters": [
+          {
+            "description": "Yahoo Finance symbol such as AAPL",
+            "in": "path",
+            "name": "symbol",
+            "required": true,
+            "type": "string",
+            "x-example": "AAPL"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/yahoofinance.historyMetadataResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Yahoo Finance history metadata",
+        "tags": [
+          "yahoo-finance"
+        ]
+      }
+    },
+    "/yahoo-finance/ticker/{symbol}/holders": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Returns holder data for a Yahoo Finance `symbol` such as `AAPL`, under `modules`: the major holders breakdown (`majorHoldersBreakdown`), institutional ownership, and the fund and insider holder modules.",
+        "operationId": "yahoo-finance-ticker-holders",
+        "parameters": [
+          {
+            "description": "Yahoo Finance symbol such as AAPL",
+            "in": "path",
+            "name": "symbol",
+            "required": true,
+            "type": "string",
+            "x-example": "AAPL"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/yahoofinance.moduleResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Yahoo Finance holders",
+        "tags": [
+          "yahoo-finance"
+        ]
+      }
+    },
+    "/yahoo-finance/ticker/{symbol}/info": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Returns profile and quote information for a Yahoo Finance `symbol` such as `AAPL`, under `modules`: the profile, quote type (`quoteType`), price, statistics and summary modules. The symbol is the only input.",
+        "operationId": "yahoo-finance-ticker-info",
+        "parameters": [
+          {
+            "description": "Yahoo Finance symbol such as AAPL",
+            "in": "path",
+            "name": "symbol",
+            "required": true,
+            "type": "string",
+            "x-example": "AAPL"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/yahoofinance.infoResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Yahoo Finance ticker info",
+        "tags": [
+          "yahoo-finance"
+        ]
+      }
+    },
+    "/yahoo-finance/ticker/{symbol}/isin": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Returns the ISIN for a Yahoo Finance `symbol`, for example `US0378331005` for `AAPL`. The lookup is experimental, and the `isin` field is `-` when none can be found.",
+        "operationId": "yahoo-finance-ticker-isin",
+        "parameters": [
+          {
+            "description": "Yahoo Finance symbol such as AAPL",
+            "in": "path",
+            "name": "symbol",
+            "required": true,
+            "type": "string",
+            "x-example": "AAPL"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/yahoofinance.isinResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Yahoo Finance ticker ISIN",
+        "tags": [
+          "yahoo-finance"
+        ]
+      }
+    },
+    "/yahoo-finance/ticker/{symbol}/news": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Returns the Yahoo Finance news stream for the ticker in the `symbol` path parameter, such as `AAPL`. `count` limits the items (default 8, max 250) and `tab` picks `news` (default), `all` or `press_releases`. Stories have title, provider, dates and URLs. A valid empty stream returns `news: []`.",
+        "operationId": "yahoo-finance-ticker-news",
+        "parameters": [
+          {
+            "description": "Yahoo Finance symbol such as AAPL",
+            "in": "path",
+            "name": "symbol",
+            "required": true,
+            "type": "string",
+            "x-example": "AAPL"
+          },
+          {
+            "description": "News result count",
+            "in": "query",
+            "name": "count",
+            "type": "integer"
+          },
+          {
+            "description": "News tab: news, all, or press_releases",
+            "in": "query",
+            "name": "tab",
+            "type": "string"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/yahoofinance.searchResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Yahoo Finance ticker news",
+        "tags": [
+          "yahoo-finance"
+        ]
+      }
+    },
+    "/yahoo-finance/ticker/{symbol}/options": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Returns the option expiration dates (`expiration_dates`, as Unix timestamps) and the current option chain for a Yahoo Finance `symbol` such as `AAPL`. Each `options` entry has an `expiration_date` with its `calls` and `puts`; `underlying` describes the underlying security.",
+        "operationId": "yahoo-finance-ticker-options",
+        "parameters": [
+          {
+            "description": "Yahoo Finance symbol such as AAPL",
+            "in": "path",
+            "name": "symbol",
+            "required": true,
+            "type": "string",
+            "x-example": "AAPL"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/yahoofinance.optionsResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Yahoo Finance options chain",
+        "tags": [
+          "yahoo-finance"
+        ]
+      }
+    },
+    "/yahoo-finance/ticker/{symbol}/options/{expiration}": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Returns the calls and puts for one expiration of a Yahoo Finance `symbol`. `expiration` is a Unix timestamp, and the options endpoint lists the available ones in `expiration_dates`. The result is an `options` entry with `expiration_date`, `calls` and `puts`.",
+        "operationId": "yahoo-finance-ticker-options-expiration",
+        "parameters": [
+          {
+            "description": "Yahoo Finance symbol such as AAPL",
+            "in": "path",
+            "name": "symbol",
+            "required": true,
+            "type": "string",
+            "x-example": "AAPL"
+          },
+          {
+            "description": "Unix expiration timestamp",
+            "in": "path",
+            "name": "expiration",
+            "required": true,
+            "type": "string",
+            "x-example": "1863475200"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/yahoofinance.optionsResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Yahoo Finance options chain by expiration",
+        "tags": [
+          "yahoo-finance"
+        ]
+      }
+    },
+    "/yahoo-finance/ticker/{symbol}/quote": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Returns fast quote fields for one Yahoo Finance `symbol` such as `AAPL`, for example `regularMarketPrice`, in a `quotes` list alongside the requested `symbols`. The symbol is the only input.",
+        "operationId": "yahoo-finance-ticker-quote",
+        "parameters": [
+          {
+            "description": "Yahoo Finance symbol such as AAPL",
+            "in": "path",
+            "name": "symbol",
+            "required": true,
+            "type": "string",
+            "x-example": "AAPL"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/yahoofinance.quoteResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Yahoo Finance ticker quote",
+        "tags": [
+          "yahoo-finance"
+        ]
+      }
+    },
+    "/yahoo-finance/ticker/{symbol}/sec-filings": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Returns the SEC filing summaries Yahoo Finance lists for a `symbol` such as `AAPL`, under `modules.secFilings`. The response echoes the `symbol`, and the symbol is the only input.",
+        "operationId": "yahoo-finance-ticker-sec-filings",
+        "parameters": [
+          {
+            "description": "Yahoo Finance symbol such as AAPL",
+            "in": "path",
+            "name": "symbol",
+            "required": true,
+            "type": "string",
+            "x-example": "AAPL"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/yahoofinance.moduleResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Yahoo Finance SEC filings",
+        "tags": [
+          "yahoo-finance"
+        ]
+      }
+    },
+    "/yahoo-finance/ticker/{symbol}/shares": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Returns the current share-count fields for a Yahoo Finance `symbol` such as `AAPL`, for example `sharesOutstanding`, in `shares`. The symbol is the only input, and the response echoes it as `symbol`.",
+        "operationId": "yahoo-finance-ticker-shares",
+        "parameters": [
+          {
+            "description": "Yahoo Finance symbol such as AAPL",
+            "in": "path",
+            "name": "symbol",
+            "required": true,
+            "type": "string",
+            "x-example": "AAPL"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/yahoofinance.sharesResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Yahoo Finance share counts",
+        "tags": [
+          "yahoo-finance"
+        ]
+      }
+    },
+    "/yahoo-finance/ticker/{symbol}/shares-full": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Returns the historical shares-outstanding series for a Yahoo Finance `symbol`. `start` and `end` accept YYYY-MM-DD, RFC3339 or Unix seconds; without them the last 18 months are returned. Each point has `timestamp`, `datetime` and `shares_out`.",
+        "operationId": "yahoo-finance-ticker-shares-full",
+        "parameters": [
+          {
+            "description": "Yahoo Finance symbol such as AAPL",
+            "in": "path",
+            "name": "symbol",
+            "required": true,
+            "type": "string",
+            "x-example": "AAPL"
+          },
+          {
+            "description": "Start date as YYYY-MM-DD, RFC3339, or Unix seconds",
+            "in": "query",
+            "name": "start",
+            "type": "string"
+          },
+          {
+            "description": "End date as YYYY-MM-DD, RFC3339, or Unix seconds",
+            "in": "query",
+            "name": "end",
+            "type": "string"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/yahoofinance.sharesFullResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Yahoo Finance historical share counts",
+        "tags": [
+          "yahoo-finance"
+        ]
+      }
+    },
+    "/yahoo-finance/ticker/{symbol}/splits": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Returns the stock split events for a Yahoo Finance `symbol` such as `AAPL`, each with a Unix timestamp and a split ratio such as `4:1`. The response object also has `dividends` and `capital_gains` fields.",
+        "operationId": "yahoo-finance-ticker-splits",
+        "parameters": [
+          {
+            "description": "Yahoo Finance symbol such as AAPL",
+            "in": "path",
+            "name": "symbol",
+            "required": true,
+            "type": "string",
+            "x-example": "AAPL"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/yahoofinance.actionsResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Yahoo Finance splits",
+        "tags": [
+          "yahoo-finance"
+        ]
+      }
+    },
+    "/yahoo-finance/ticker/{symbol}/sustainability": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Returns ESG and sustainability scores for a Yahoo Finance `symbol` such as `AAPL`, under `modules.esgScores`. When Yahoo recognises the ticker but has no ESG data, `esgScores` comes back empty instead of an error.",
+        "operationId": "yahoo-finance-ticker-sustainability",
+        "parameters": [
+          {
+            "description": "Yahoo Finance symbol such as AAPL",
+            "in": "path",
+            "name": "symbol",
+            "required": true,
+            "type": "string",
+            "x-example": "AAPL"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/yahoofinance.moduleResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Yahoo Finance sustainability",
+        "tags": [
+          "yahoo-finance"
+        ]
+      }
+    },
+    "/yahoo-finance/ticker/{symbol}/valuation": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Returns the valuation measures table from Yahoo Finance key statistics for a `symbol` such as `AAPL`, as `headers` and `rows` keyed by column, for example Market Cap. Returns an upstream error when Yahoo does not serve the table.",
+        "operationId": "yahoo-finance-ticker-valuation",
+        "parameters": [
+          {
+            "description": "Yahoo Finance symbol such as AAPL",
+            "in": "path",
+            "name": "symbol",
+            "required": true,
+            "type": "string",
+            "x-example": "AAPL"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/yahoofinance.valuationResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Yahoo Finance valuation measures",
+        "tags": [
+          "yahoo-finance"
+        ]
+      }
+    },
+    "/yahoo-finance/trending/{region}": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Returns the symbols Yahoo Finance lists as trending in a `region` such as `US`. `count` sets how many. The response has `region`, `count`, the `symbols`, and the `job_timestamp` and `start_interval` fields.",
+        "operationId": "yahoo-finance-trending",
+        "parameters": [
+          {
+            "description": "Region such as US",
+            "in": "path",
+            "name": "region",
+            "required": true,
+            "type": "string",
+            "x-example": "US"
+          },
+          {
+            "description": "Symbol count",
+            "in": "query",
+            "name": "count",
+            "type": "integer"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/yahoofinance.trendingResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Yahoo Finance trending symbols",
+        "tags": [
+          "yahoo-finance"
+        ]
+      }
+    }
+  },
+  "schemes": [
+    "https"
+  ],
+  "securityDefinitions": {
+    "ApiKeyAuth": {
+      "in": "header",
+      "name": "x-api-key",
+      "type": "apiKey"
+    }
+  },
+  "swagger": "2.0",
+  "tags": [
+    {
+      "name": "yahoo-finance"
+    }
+  ]
+}

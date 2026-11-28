@@ -1,0 +1,46 @@
+{
+  "name": "crawlora/yahoo-finance",
+  "description": "Crawlora Yahoo Finance API client with 39 endpoints for quotes, market data, company information, financial statements, calendars, and chart history",
+  "keywords": [
+    "crawlora",
+    "api-client",
+    "sdk",
+    "web-scraping",
+    "scraping-api",
+    "yahoo-finance",
+    "yahoo-finance-api",
+    "yahoo-finance-scraper",
+    "yahoo-finance-data",
+    "yahoo-finance-quotes",
+    "yahoo-finance-market-data",
+    "yahoo-finance-company-information",
+    "yahoo-finance-financial-statements",
+    "yahoo-finance-calendars",
+    "yahoo-finance-chart-history"
+  ],
+  "type": "library",
+  "license": "MIT",
+  "require": {
+    "php": ">=8.1",
+    "ext-curl": "*",
+    "ext-json": "*"
+  },
+  "autoload": {
+    "psr-4": {
+      "Crawlora\\YahooFinance\\": "php/src/Crawlora/YahooFinance/"
+    }
+  },
+  "autoload-dev": {
+    "psr-4": {
+      "Crawlora\\YahooFinance\\Tests\\": "php/tests/"
+    }
+  },
+  "scripts": {
+    "test": "php php/tests/client_test.php"
+  },
+  "homepage": "https://crawlora.net/?utm_source=packagist&utm_medium=referral&utm_campaign=platform-clients&utm_content=yahoo-finance-php-homepage",
+  "support": {
+    "source": "https://github.com/Crawlora-org/crawlora-yahoo-finance",
+    "docs": "https://crawlora.net/docs?utm_source=packagist&utm_medium=referral&utm_campaign=platform-clients&utm_content=yahoo-finance-php-api-docs"
+  }
+}
