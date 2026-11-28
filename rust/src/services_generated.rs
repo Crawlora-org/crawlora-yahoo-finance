@@ -338,95 +338,197 @@ impl YahooFinanceApi {
         &self,
         params: YahooFinanceCalendarsParams,
     ) -> Result<ApiResponse, Error> {
-        self.inner.call("yahoo-finance-calendars", &params, RequestOptions::default()).await
+        self.inner
+            .call(
+                "yahoo-finance-calendars",
+                &params,
+                RequestOptions::default(),
+            )
+            .await
     }
 
     pub async fn calendar(&self, params: YahooFinanceCalendarParams) -> Result<ApiResponse, Error> {
-        self.inner.call("yahoo-finance-calendar", &params, RequestOptions::default()).await
+        self.inner
+            .call(
+                "yahoo-finance-calendar",
+                &params,
+                RequestOptions::default(),
+            )
+            .await
     }
 
     pub async fn download(&self, params: YahooFinanceDownloadParams) -> Result<ApiResponse, Error> {
-        self.inner.call("yahoo-finance-download", &params, RequestOptions::default()).await
+        self.inner
+            .call(
+                "yahoo-finance-download",
+                &params,
+                RequestOptions::default(),
+            )
+            .await
     }
 
     pub async fn industries(
         &self,
         params: YahooFinanceIndustriesParams,
     ) -> Result<ApiResponse, Error> {
-        self.inner.call("yahoo-finance-industries", &params, RequestOptions::default()).await
+        self.inner
+            .call(
+                "yahoo-finance-industries",
+                &params,
+                RequestOptions::default(),
+            )
+            .await
     }
 
     pub async fn industry(&self, params: YahooFinanceIndustryParams) -> Result<ApiResponse, Error> {
-        self.inner.call("yahoo-finance-industry", &params, RequestOptions::default()).await
+        self.inner
+            .call(
+                "yahoo-finance-industry",
+                &params,
+                RequestOptions::default(),
+            )
+            .await
     }
 
     pub async fn lookup(&self, params: YahooFinanceLookupParams) -> Result<ApiResponse, Error> {
-        self.inner.call("yahoo-finance-lookup", &params, RequestOptions::default()).await
+        self.inner
+            .call(
+                "yahoo-finance-lookup",
+                &params,
+                RequestOptions::default(),
+            )
+            .await
     }
 
     pub async fn market_status(
         &self,
         params: YahooFinanceMarketStatusParams,
     ) -> Result<ApiResponse, Error> {
-        self.inner.call("yahoo-finance-market-status", &params, RequestOptions::default()).await
+        self.inner
+            .call(
+                "yahoo-finance-market-status",
+                &params,
+                RequestOptions::default(),
+            )
+            .await
     }
 
     pub async fn market_summary(
         &self,
         params: YahooFinanceMarketSummaryParams,
     ) -> Result<ApiResponse, Error> {
-        self.inner.call("yahoo-finance-market-summary", &params, RequestOptions::default()).await
+        self.inner
+            .call(
+                "yahoo-finance-market-summary",
+                &params,
+                RequestOptions::default(),
+            )
+            .await
     }
 
     pub async fn screener_custom(
         &self,
         params: YahooFinanceScreenerCustomParams,
     ) -> Result<ApiResponse, Error> {
-        self.inner.call("yahoo-finance-screener-custom", &params, RequestOptions::default()).await
+        self.inner
+            .call(
+                "yahoo-finance-screener-custom",
+                &params,
+                RequestOptions::default(),
+            )
+            .await
     }
 
     pub async fn screener(&self, params: YahooFinanceScreenerParams) -> Result<ApiResponse, Error> {
-        self.inner.call("yahoo-finance-screener", &params, RequestOptions::default()).await
+        self.inner
+            .call(
+                "yahoo-finance-screener",
+                &params,
+                RequestOptions::default(),
+            )
+            .await
     }
 
     pub async fn screeners(
         &self,
         params: YahooFinanceScreenersParams,
     ) -> Result<ApiResponse, Error> {
-        self.inner.call("yahoo-finance-screeners", &params, RequestOptions::default()).await
+        self.inner
+            .call(
+                "yahoo-finance-screeners",
+                &params,
+                RequestOptions::default(),
+            )
+            .await
     }
 
     pub async fn search(&self, params: YahooFinanceSearchParams) -> Result<ApiResponse, Error> {
-        self.inner.call("yahoo-finance-search", &params, RequestOptions::default()).await
+        self.inner
+            .call(
+                "yahoo-finance-search",
+                &params,
+                RequestOptions::default(),
+            )
+            .await
     }
 
     pub async fn sectors(&self, params: YahooFinanceSectorsParams) -> Result<ApiResponse, Error> {
-        self.inner.call("yahoo-finance-sectors", &params, RequestOptions::default()).await
+        self.inner
+            .call(
+                "yahoo-finance-sectors",
+                &params,
+                RequestOptions::default(),
+            )
+            .await
     }
 
     pub async fn sector(&self, params: YahooFinanceSectorParams) -> Result<ApiResponse, Error> {
-        self.inner.call("yahoo-finance-sector", &params, RequestOptions::default()).await
+        self.inner
+            .call(
+                "yahoo-finance-sector",
+                &params,
+                RequestOptions::default(),
+            )
+            .await
     }
 
     pub async fn ticker_actions(
         &self,
         params: YahooFinanceTickerActionsParams,
     ) -> Result<ApiResponse, Error> {
-        self.inner.call("yahoo-finance-ticker-actions", &params, RequestOptions::default()).await
+        self.inner
+            .call(
+                "yahoo-finance-ticker-actions",
+                &params,
+                RequestOptions::default(),
+            )
+            .await
     }
 
     pub async fn ticker_analysts(
         &self,
         params: YahooFinanceTickerAnalystsParams,
     ) -> Result<ApiResponse, Error> {
-        self.inner.call("yahoo-finance-ticker-analysts", &params, RequestOptions::default()).await
+        self.inner
+            .call(
+                "yahoo-finance-ticker-analysts",
+                &params,
+                RequestOptions::default(),
+            )
+            .await
     }
 
     pub async fn ticker_calendar(
         &self,
         params: YahooFinanceTickerCalendarParams,
     ) -> Result<ApiResponse, Error> {
-        self.inner.call("yahoo-finance-ticker-calendar", &params, RequestOptions::default()).await
+        self.inner
+            .call(
+                "yahoo-finance-ticker-calendar",
+                &params,
+                RequestOptions::default(),
+            )
+            .await
     }
 
     pub async fn ticker_capital_gains(
@@ -446,14 +548,26 @@ impl YahooFinanceApi {
         &self,
         params: YahooFinanceTickerDividendsParams,
     ) -> Result<ApiResponse, Error> {
-        self.inner.call("yahoo-finance-ticker-dividends", &params, RequestOptions::default()).await
+        self.inner
+            .call(
+                "yahoo-finance-ticker-dividends",
+                &params,
+                RequestOptions::default(),
+            )
+            .await
     }
 
     pub async fn ticker_earnings(
         &self,
         params: YahooFinanceTickerEarningsParams,
     ) -> Result<ApiResponse, Error> {
-        self.inner.call("yahoo-finance-ticker-earnings", &params, RequestOptions::default()).await
+        self.inner
+            .call(
+                "yahoo-finance-ticker-earnings",
+                &params,
+                RequestOptions::default(),
+            )
+            .await
     }
 
     pub async fn ticker_earnings_dates(
@@ -473,21 +587,39 @@ impl YahooFinanceApi {
         &self,
         params: YahooFinanceTickerFinancialsParams,
     ) -> Result<ApiResponse, Error> {
-        self.inner.call("yahoo-finance-ticker-financials", &params, RequestOptions::default()).await
+        self.inner
+            .call(
+                "yahoo-finance-ticker-financials",
+                &params,
+                RequestOptions::default(),
+            )
+            .await
     }
 
     pub async fn ticker_funds(
         &self,
         params: YahooFinanceTickerFundsParams,
     ) -> Result<ApiResponse, Error> {
-        self.inner.call("yahoo-finance-ticker-funds", &params, RequestOptions::default()).await
+        self.inner
+            .call(
+                "yahoo-finance-ticker-funds",
+                &params,
+                RequestOptions::default(),
+            )
+            .await
     }
 
     pub async fn ticker_history(
         &self,
         params: YahooFinanceTickerHistoryParams,
     ) -> Result<ApiResponse, Error> {
-        self.inner.call("yahoo-finance-ticker-history", &params, RequestOptions::default()).await
+        self.inner
+            .call(
+                "yahoo-finance-ticker-history",
+                &params,
+                RequestOptions::default(),
+            )
+            .await
     }
 
     pub async fn ticker_history_metadata(
@@ -507,35 +639,65 @@ impl YahooFinanceApi {
         &self,
         params: YahooFinanceTickerHoldersParams,
     ) -> Result<ApiResponse, Error> {
-        self.inner.call("yahoo-finance-ticker-holders", &params, RequestOptions::default()).await
+        self.inner
+            .call(
+                "yahoo-finance-ticker-holders",
+                &params,
+                RequestOptions::default(),
+            )
+            .await
     }
 
     pub async fn ticker_info(
         &self,
         params: YahooFinanceTickerInfoParams,
     ) -> Result<ApiResponse, Error> {
-        self.inner.call("yahoo-finance-ticker-info", &params, RequestOptions::default()).await
+        self.inner
+            .call(
+                "yahoo-finance-ticker-info",
+                &params,
+                RequestOptions::default(),
+            )
+            .await
     }
 
     pub async fn ticker_isin(
         &self,
         params: YahooFinanceTickerIsinParams,
     ) -> Result<ApiResponse, Error> {
-        self.inner.call("yahoo-finance-ticker-isin", &params, RequestOptions::default()).await
+        self.inner
+            .call(
+                "yahoo-finance-ticker-isin",
+                &params,
+                RequestOptions::default(),
+            )
+            .await
     }
 
     pub async fn ticker_news(
         &self,
         params: YahooFinanceTickerNewsParams,
     ) -> Result<ApiResponse, Error> {
-        self.inner.call("yahoo-finance-ticker-news", &params, RequestOptions::default()).await
+        self.inner
+            .call(
+                "yahoo-finance-ticker-news",
+                &params,
+                RequestOptions::default(),
+            )
+            .await
     }
 
     pub async fn ticker_options(
         &self,
         params: YahooFinanceTickerOptionsParams,
     ) -> Result<ApiResponse, Error> {
-        self.inner.call("yahoo-finance-ticker-options", &params, RequestOptions::default()).await
+        self.inner
+            .call(
+                "yahoo-finance-ticker-options",
+                &params,
+                RequestOptions::default(),
+            )
+            .await
     }
 
     pub async fn ticker_options_expiration(
@@ -555,7 +717,13 @@ impl YahooFinanceApi {
         &self,
         params: YahooFinanceTickerQuoteParams,
     ) -> Result<ApiResponse, Error> {
-        self.inner.call("yahoo-finance-ticker-quote", &params, RequestOptions::default()).await
+        self.inner
+            .call(
+                "yahoo-finance-ticker-quote",
+                &params,
+                RequestOptions::default(),
+            )
+            .await
     }
 
     pub async fn ticker_sec_filings(
@@ -575,7 +743,13 @@ impl YahooFinanceApi {
         &self,
         params: YahooFinanceTickerSharesParams,
     ) -> Result<ApiResponse, Error> {
-        self.inner.call("yahoo-finance-ticker-shares", &params, RequestOptions::default()).await
+        self.inner
+            .call(
+                "yahoo-finance-ticker-shares",
+                &params,
+                RequestOptions::default(),
+            )
+            .await
     }
 
     pub async fn ticker_shares_full(
@@ -595,7 +769,13 @@ impl YahooFinanceApi {
         &self,
         params: YahooFinanceTickerSplitsParams,
     ) -> Result<ApiResponse, Error> {
-        self.inner.call("yahoo-finance-ticker-splits", &params, RequestOptions::default()).await
+        self.inner
+            .call(
+                "yahoo-finance-ticker-splits",
+                &params,
+                RequestOptions::default(),
+            )
+            .await
     }
 
     pub async fn ticker_sustainability(
@@ -615,11 +795,23 @@ impl YahooFinanceApi {
         &self,
         params: YahooFinanceTickerValuationParams,
     ) -> Result<ApiResponse, Error> {
-        self.inner.call("yahoo-finance-ticker-valuation", &params, RequestOptions::default()).await
+        self.inner
+            .call(
+                "yahoo-finance-ticker-valuation",
+                &params,
+                RequestOptions::default(),
+            )
+            .await
     }
 
     pub async fn trending(&self, params: YahooFinanceTrendingParams) -> Result<ApiResponse, Error> {
-        self.inner.call("yahoo-finance-trending", &params, RequestOptions::default()).await
+        self.inner
+            .call(
+                "yahoo-finance-trending",
+                &params,
+                RequestOptions::default(),
+            )
+            .await
     }
 
 }
