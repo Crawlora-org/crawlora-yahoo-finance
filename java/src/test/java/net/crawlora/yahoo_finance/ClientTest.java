@@ -48,18 +48,18 @@ class ClientTest {
         assertEquals(Client.OPERATION_IDS.size(), new Client("key").getOperationCount());
         try (Client client = new Client("test-key", baseUrl, Duration.ofSeconds(2))) {
             assertThrows(IllegalArgumentException.class, () -> client.request("instagram-search", Map.of()));
-            Object result = client.request("yahoo-finance-calendar", Map.ofEntries(Map.entry("type", "path /one"), Map.entry("start", "value &/one")));
+            Object result = client.request("yahoo-finance-calendar", Map.ofEntries(Map.entry("type", "earnings"), Map.entry("start", "value &/one")));
             assertInstanceOf(Map.class, result);
             assertEquals("test-key", seenKey.get());
             assertTrue(seenUri.get().startsWith("/api/v1/"));
             assertTrue(seenUri.get().contains("%26"), "query values should be URL encoded");
-            assertTrue(seenUri.get().contains("path%20%2Fone"), "path values should be URL encoded");
+            // This operation has no path parameters to encode.
         }
     }
 
     @Test void directMethodUsesTheSameOperationDispatch() throws Exception {
         try (Client client = new Client("test-key", baseUrl, Duration.ofSeconds(2))) {
-            Object result = Client.class.getMethod("calendar", Map.class).invoke(client, Map.ofEntries(Map.entry("type", "path /one"), Map.entry("start", "value &/one")));
+            Object result = Client.class.getMethod("calendar", Map.class).invoke(client, Map.ofEntries(Map.entry("type", "earnings"), Map.entry("start", "value &/one")));
             assertInstanceOf(Map.class, result);
         }
     }
@@ -77,14 +77,14 @@ class ClientTest {
         body = "{\"code\":422,\"msg\":\"bad input\"}";
         try (Client client = new Client("test-key", baseUrl, Duration.ofSeconds(2))) {
             CrawloraException error = assertThrows(CrawloraException.class,
-                    () -> client.request("yahoo-finance-calendar", Map.ofEntries(Map.entry("type", "path /one"), Map.entry("start", "value &/one"))));
+                    () -> client.request("yahoo-finance-calendar", Map.ofEntries(Map.entry("type", "earnings"), Map.entry("start", "value &/one"))));
             assertEquals(422, error.statusCode());
             assertTrue(error.getMessage().contains("bad input"));
         }
         status = 200;
         delayMillis = 250;
         try (Client client = new Client("test-key", baseUrl, Duration.ofMillis(20))) {
-            assertThrows(CrawloraException.class, () -> client.request("yahoo-finance-calendar", Map.ofEntries(Map.entry("type", "path /one"), Map.entry("start", "value &/one"))));
+            assertThrows(CrawloraException.class, () -> client.request("yahoo-finance-calendar", Map.ofEntries(Map.entry("type", "earnings"), Map.entry("start", "value &/one"))));
         }
     }
 
@@ -92,6 +92,6 @@ class ClientTest {
         assertThrows(IllegalArgumentException.class, () -> new Client("key", baseUrl, Duration.ofSeconds(1)).request("yahoo-finance-calendar", Map.ofEntries(Map.entry("type", "__invalid_java_test_enum__"))));
         Client client = new Client("key", baseUrl, Duration.ofSeconds(1));
         client.close();
-        assertThrows(IllegalStateException.class, () -> client.request("yahoo-finance-calendar", Map.ofEntries(Map.entry("type", "path /one"), Map.entry("start", "value &/one"))));
+        assertThrows(IllegalStateException.class, () -> client.request("yahoo-finance-calendar", Map.ofEntries(Map.entry("type", "earnings"), Map.entry("start", "value &/one"))));
     }
 }

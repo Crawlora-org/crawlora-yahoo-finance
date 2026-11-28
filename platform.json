@@ -7,7 +7,7 @@
   "general_sdk_version": "1.50.0-sdk.1",
   "golang_module_name": "github.com/Crawlora-org/crawlora-yahoo-finance",
   "golang_version": "0.1.0",
-  "group_name": "yahoo-finance",
+  "group_name": "yahooFinance",
   "java_description": "Java client for Crawlora's hosted Yahoo Finance API, with quotes, market data, company information, financial statements, calendars, and chart history. Requires a Crawlora API key.",
   "maven_artifact_id": "crawlora-yahoo-finance",
   "maven_group_id": "net.crawlora",
@@ -21,6 +21,6 @@
   "ruby_gem_name": "crawlora-yahoo-finance",
   "rust_crate_name": "crawlora-yahoo-finance",
   "rust_module_name": "crawlora_yahoo_finance",
-  "source_contract_sha256": "711493fc96ec36d7144d20f49288820643eb91630084586a9296b94c99d8496c",
+  "source_contract_sha256": "6d9ad367d456c0d032894f04848a710659280844d5a58fd4259dde6690027a48",
   "version": "0.1.0"
 }

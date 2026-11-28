@@ -13,7 +13,9 @@ pub struct Services {
 impl Services {
     pub(crate) fn new(inner: Arc<ClientInner>) -> Self {
         Self {
-            yahoo_finance: YahooFinanceApi { inner: Arc::clone(&inner) },
+            yahoo_finance: YahooFinanceApi {
+                inner: Arc::clone(&inner),
+            },
         }
     }
 }
@@ -349,21 +351,13 @@ impl YahooFinanceApi {
 
     pub async fn calendar(&self, params: YahooFinanceCalendarParams) -> Result<ApiResponse, Error> {
         self.inner
-            .call(
-                "yahoo-finance-calendar",
-                &params,
-                RequestOptions::default(),
-            )
+            .call("yahoo-finance-calendar", &params, RequestOptions::default())
             .await
     }
 
     pub async fn download(&self, params: YahooFinanceDownloadParams) -> Result<ApiResponse, Error> {
         self.inner
-            .call(
-                "yahoo-finance-download",
-                &params,
-                RequestOptions::default(),
-            )
+            .call("yahoo-finance-download", &params, RequestOptions::default())
             .await
     }
 
@@ -382,21 +376,13 @@ impl YahooFinanceApi {
 
     pub async fn industry(&self, params: YahooFinanceIndustryParams) -> Result<ApiResponse, Error> {
         self.inner
-            .call(
-                "yahoo-finance-industry",
-                &params,
-                RequestOptions::default(),
-            )
+            .call("yahoo-finance-industry", &params, RequestOptions::default())
             .await
     }
 
     pub async fn lookup(&self, params: YahooFinanceLookupParams) -> Result<ApiResponse, Error> {
         self.inner
-            .call(
-                "yahoo-finance-lookup",
-                &params,
-                RequestOptions::default(),
-            )
+            .call("yahoo-finance-lookup", &params, RequestOptions::default())
             .await
     }
 
@@ -441,11 +427,7 @@ impl YahooFinanceApi {
 
     pub async fn screener(&self, params: YahooFinanceScreenerParams) -> Result<ApiResponse, Error> {
         self.inner
-            .call(
-                "yahoo-finance-screener",
-                &params,
-                RequestOptions::default(),
-            )
+            .call("yahoo-finance-screener", &params, RequestOptions::default())
             .await
     }
 
@@ -464,31 +446,19 @@ impl YahooFinanceApi {
 
     pub async fn search(&self, params: YahooFinanceSearchParams) -> Result<ApiResponse, Error> {
         self.inner
-            .call(
-                "yahoo-finance-search",
-                &params,
-                RequestOptions::default(),
-            )
+            .call("yahoo-finance-search", &params, RequestOptions::default())
             .await
     }
 
     pub async fn sectors(&self, params: YahooFinanceSectorsParams) -> Result<ApiResponse, Error> {
         self.inner
-            .call(
-                "yahoo-finance-sectors",
-                &params,
-                RequestOptions::default(),
-            )
+            .call("yahoo-finance-sectors", &params, RequestOptions::default())
             .await
     }
 
     pub async fn sector(&self, params: YahooFinanceSectorParams) -> Result<ApiResponse, Error> {
         self.inner
-            .call(
-                "yahoo-finance-sector",
-                &params,
-                RequestOptions::default(),
-            )
+            .call("yahoo-finance-sector", &params, RequestOptions::default())
             .await
     }
 
@@ -806,12 +776,7 @@ impl YahooFinanceApi {
 
     pub async fn trending(&self, params: YahooFinanceTrendingParams) -> Result<ApiResponse, Error> {
         self.inner
-            .call(
-                "yahoo-finance-trending",
-                &params,
-                RequestOptions::default(),
-            )
+            .call("yahoo-finance-trending", &params, RequestOptions::default())
             .await
     }
-
 }
