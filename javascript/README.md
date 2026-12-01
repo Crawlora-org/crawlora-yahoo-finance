@@ -3,6 +3,8 @@
 JavaScript and TypeScript client for Crawlora's hosted Yahoo Finance API.
 It exposes 39 API endpoints for quotes, market data, company information, financial statements, calendars, and chart history through [Crawlora](https://crawlora.net/?utm_source=npm&utm_medium=referral&utm_campaign=platform-clients&utm_content=yahoo-finance-javascript-homepage). It does not run a browser or scrape Yahoo Finance locally. A Crawlora account and `CRAWLORA_API_KEY` are required, and API use is billed under your Crawlora account. Crawlora is independent from and not endorsed by Yahoo Finance or its owners.
 
+[Try in Playground](https://crawlora.net/playground?utm_source=npm&utm_medium=referral&utm_campaign=platform-clients&utm_content=yahoo-finance-javascript-playground) · [Sign up](https://crawlora.net/signup?utm_source=npm&utm_medium=referral&utm_campaign=platform-clients&utm_content=yahoo-finance-javascript-signup) · [Get an API key](https://crawlora.net/app/api-keys?utm_source=npm&utm_medium=referral&utm_campaign=platform-clients&utm_content=yahoo-finance-javascript-api-keys) · [Pricing](https://crawlora.net/pricing?utm_source=npm&utm_medium=referral&utm_campaign=platform-clients&utm_content=yahoo-finance-javascript-pricing)
+
 ## Install
 
 ```sh

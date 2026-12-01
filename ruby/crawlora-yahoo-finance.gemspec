@@ -4,7 +4,7 @@ Gem::Specification.new do |spec|
   spec.name = "crawlora-yahoo-finance"
   spec.version = Crawlora::YahooFinance::VERSION
   spec.summary = "Yahoo Finance API client for Crawlora (39 endpoints)"
-  spec.description = "Ruby client for Crawlora's hosted Yahoo Finance API. Covers quotes, market data, company information, financial statements, calendars, and chart history across 39 endpoints."
+  spec.description = "Ruby client for Crawlora's hosted Yahoo Finance API. Access quotes, market data, company information, financial statements, calendars, and chart history. Requires a Crawlora API key."
   spec.authors = ["Crawlora"]
   spec.license = "MIT"
   spec.required_ruby_version = ">= 2.6"

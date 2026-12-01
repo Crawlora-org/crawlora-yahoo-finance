@@ -1,7 +1,7 @@
 {
   "name": "@crawlora-org/yahoo-finance",
   "version": "0.1.0",
-  "description": "Crawlora Yahoo Finance API client with 39 endpoints for quotes, market data, company information, financial statements, calendars, and chart history",
+  "description": "JavaScript and TypeScript client for Crawlora's hosted Yahoo Finance API. Access quotes, market data, company information, financial statements, calendars, and chart history.",
   "homepage": "https://crawlora.net/?utm_source=npm&utm_medium=referral&utm_campaign=platform-clients&utm_content=yahoo-finance-javascript-homepage",
   "bugs": { "url": "https://github.com/Crawlora-org/crawlora-yahoo-finance/issues" },
   "keywords": ["crawlora", "api-client", "sdk", "web-scraping", "scraping-api", "yahoo-finance", "yahoo-finance-api", "yahoo-finance-scraper", "yahoo-finance-data", "yahoo-finance-quotes", "yahoo-finance-market-data", "yahoo-finance-company-information", "yahoo-finance-financial-statements", "yahoo-finance-calendars", "yahoo-finance-chart-history"],
