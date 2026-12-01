@@ -1,6 +1,6 @@
 {
   "name": "crawlora/yahoo-finance",
-  "description": "Crawlora Yahoo Finance API client with 39 endpoints for quotes, market data, company information, financial statements, calendars, and chart history",
+  "description": "PHP client for Crawlora's hosted Yahoo Finance API. Access quotes, market data, company information, financial statements, calendars, and chart history.",
   "keywords": [
     "crawlora",
     "api-client",
@@ -41,6 +41,6 @@
   "homepage": "https://crawlora.net/?utm_source=packagist&utm_medium=referral&utm_campaign=platform-clients&utm_content=yahoo-finance-php-homepage",
   "support": {
     "source": "https://github.com/Crawlora-org/crawlora-yahoo-finance",
-    "docs": "https://crawlora.net/docs?utm_source=packagist&utm_medium=referral&utm_campaign=platform-clients&utm_content=yahoo-finance-php-api-docs"
+    "docs": "https://github.com/Crawlora-org/crawlora-yahoo-finance/blob/main/php/README.md"
   }
 }

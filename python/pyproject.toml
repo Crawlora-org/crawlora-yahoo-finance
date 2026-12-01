@@ -5,7 +5,7 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "crawlora-yahoo-finance"
 version = "0.1.0"
-description = "Crawlora Yahoo Finance API client with 39 endpoints for quotes, market data, company information, financial statements, calendars, and chart history"
+description = "Python client for Crawlora's hosted Yahoo Finance API. Access quotes, market data, company information, financial statements, calendars, and chart history."
 readme = "README.md"
 keywords = ["crawlora", "api-client", "sdk", "web-scraping", "scraping-api", "yahoo-finance", "yahoo-finance-api", "yahoo-finance-scraper", "yahoo-finance-data", "yahoo-finance-quotes", "yahoo-finance-market-data", "yahoo-finance-company-information", "yahoo-finance-financial-statements", "yahoo-finance-calendars", "yahoo-finance-chart-history"]
 requires-python = ">=3.10"
